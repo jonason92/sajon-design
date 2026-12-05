@@ -3,83 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sajon Design — Eine Sparte der Sajon GmbH</title>
-<meta name="description" content="Sajon Design: Logos, Bildgenerierung, digitales Markendesign, Website-Elemente, Ebook-Titelblaetter und Schriftgestaltung im Sajon-Oekosystem.">
+<title>Sajon Design — Der grafische Hub des Sajon-Ökosystems</title>
+<meta name="description" content="Sajon Design: Logos, Bildgenerierung, Markendesign, Web-Bausteine, Ebook-Cover und Schriftgestaltung — der digitale Design-Hub des Sajon-Ökosystems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Liberation+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,300;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --sajon-net-ink:#16130D;
-    --sajon-net-paper:#F4F0E5;
-    --sajon-net-bordeaux:#8C382C;
-    --sajon-ethics-bg:#1A1428;
-    --sajon-ethics-core:#7C5CFF;
-    --sajon-ethics-dim:#5A4699;
-    --sajon-editions-base:#0D2B3E;
-    --sajon-editions-blue:#2F6AA6;
-    --sajon-editions-gelb:#F2C200;
-    --sajon-pub-green:#26965E;
-    --sajon-pub-amber:#E08A2E;
-    --sajon-archiv-bg:#E7DACA;
-    --sajon-archiv-gold:#BEAA72;
-    --sajon-archiv-ink:#201A12;
-    --sd-panel-burgund:#6A3E3D;
-    --sd-panel-cream:#EFE6D4;
-    --sd-net-mute:#7A7059;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Source Serif 4',Georgia,serif;color:var(--sajon-net-ink);background:var(--sajon-net-paper);line-height:1.6;}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 40px;}
-  a{color:inherit;text-decoration:none;}
-
-  /* Masthead */
-  .masthead{padding:60px 0 30px;border-bottom:3px double var(--sajon-net-ink);}
-  .mh-top{display:flex;justify-content:space-between;font-family:'Liberation Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sd-net-mute);margin-bottom:28px;}
-  .rule{border:none;border-top:1px solid var(--sajon-net-ink);margin:12px 0;}
-  .wordmark{font-size:clamp(48px,8vw,88px);font-weight:400;line-height:1;letter-spacing:-.01em;}
-  .wordmark em{font-style:italic;font-weight:600;}
-  .mh-sub{margin-top:20px;font-family:'Liberation Sans',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--sajon-net-bordeaux);}
-
-  /* Intro */
-  .intro{padding:56px 0;border-bottom:1px solid #00000022;}
-  .intro h2{font-size:30px;font-weight:600;max-width:720px;margin-bottom:18px;}
-  .intro p{max-width:720px;font-size:17px;}
-  .intro .small{font-family:'Liberation Sans',sans-serif;font-size:13px;color:var(--sd-net-mute);margin-top:22px;}
-
-  /* Sections */
-  section{padding:56px 0;border-bottom:1px solid #00000022;}
-  .sec-label{font-family:'Liberation Sans',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--sajon-net-bordeaux);margin-bottom:26px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
-  .card{border:1px solid #00000026;padding:26px;background:var(--sajon-net-paper);}
-  .card h3{font-size:20px;margin-bottom:12px;}
-  .card p{font-size:15px;color:#4a4335;}
-  .tag{display:inline-block;margin-top:16px;font-family:'Liberation Sans',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border:1px solid var(--sajon-net-bordeaux);color:var(--sajon-net-bordeaux);}
-
-  /* Atlas */
-  .swatch{height:120px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-family:'Liberation Sans',sans-serif;font-size:12px;letter-spacing:1px;}
-  .swatch small{display:block;font-size:11px;opacity:.8;}
-  .sw-ethics{background:var(--sajon-ethics-bg);}
-  .sw-ethics b{color:var(--sajon-ethics-core);}
-  .sw-editions{background:var(--sajon-editions-base);}
-  .sw-editions b{color:var(--sajon-editions-gelb);}
-  .sw-pub{background:var(--sajon-pub-green);}
-  .sw-pub b{color:#fff;}
-  .sw-archiv{background:var(--sajon-archiv-bg);color:var(--sajon-archiv-ink);}
-  .sw-archiv b{color:var(--sajon-archiv-gold);}
-  .sw-net{background:var(--sajon-net-ink);}
-  .sw-net b{color:var(--sajon-net-paper);}
-  .sw-burgund{background:var(--sd-panel-burgund);}
-  .sw-burgund b{color:var(--sd-panel-cream);}
-
-  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
-  .chip{font-family:'Liberation Sans',sans-serif;font-size:12px;padding:6px 14px;border:1px solid #00000033;}
-
-  .final{padding:64px 0;}
-  .final h2{font-size:26px;margin-bottom:14px;}
-  .btn{display:inline-block;margin-top:20px;padding:12px 26px;background:var(--sajon-net-ink);color:var(--sajon-net-paper);font-family:'Liberation Sans',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;}
-  footer{padding:26px 0;font-family:'Liberation Sans',sans-serif;font-size:12px;color:var(--sd-net-mute);border-top:1px solid #00000022;}
-  @media(max-width:640px){.wrap{padding:0 22px;}.mh-top{flex-direction:column;gap:6px;}}
+:root{
+  --net-bg:#F4F0E5; --net-ink:#16130D; --net-bordeaux:#8C382C; --net-mute:#7A7059;
+  --archiv-bg:#E7DACA; --archiv-gold:#BEAA72; --archiv-btn:#0C4116; --archiv-ink:#201A12;
+  --ethics-bg:#1A1428; --ethics-deep:#2A2050; --ethics-core:#7C5CFF; --ethics-dim:#5A4699;
+  --ed-base:#0A1B2B; --ed-blue:#2F6AA6; --ed-sky:#84A6CB; --ed-red:#8C2F20; --ed-gold:#97873A;
+  --pub-green:#26965E; --pub-darkbg:#15201A; --shop-teal:#1DA483;
+  --badge-green:#259D61; --badge-amber:#E5AE5E; --panel-sky:#C7D8DF;
+  --gmbh-dark:#13281B; --gmbh-green:#117851;
+  --panel-burgund:#6A3E3D; --panel-cream:#EFE6D4;
+  --art-ochre:#6E5837; --art-rust:#8D270E; --art-green:#379768; --art-jewel:#370171;
+  --art-night:#010137; --art-steel:#366C97; --art-sunset:#752A24; --art-gelb:#E9B758;
+  --art-ember:#846436; --art-rose:#D45763; --art-plum:#442340;
+  --biblio-violet:#862C8F; --biblio-blue:#425980; --biblio-red:#8D465C;
+  --biblio-olive:#C1BB78; --biblio-green:#44785C;
+  --sans:system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);background:var(--net-bg);line-height:1.62;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+a{color:inherit;text-decoration:none;}
+.masthead{padding:52px 0 26px;border-bottom:3px double var(--net-ink);}
+.mh-top{display:flex;justify-content:space-between;font-family:var(--sans);font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--net-mute);margin-bottom:26px;}
+.rule{border:none;border-top:1px solid var(--net-ink);margin:12px 0;}
+.wordmark{font-size:clamp(52px,9vw,96px);font-weight:300;line-height:1;letter-spacing:-.015em;}
+.wordmark em{font-style:italic;font-weight:600;}
+.mh-sub{margin-top:20px;font-family:var(--sans);font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);}
+.intro{padding:54px 0;border-bottom:1px solid #16130d22;}
+.intro h2{font-size:30px;font-weight:600;max-width:760px;margin-bottom:16px;}
+.intro p{max-width:760px;font-size:17px;}
+.intro .small{font-family:var(--sans);font-size:13px;color:var(--net-mute);margin-top:20px;}
+section{padding:54px 0;border-bottom:1px solid #16130d22;}
+.sec-label{font-family:var(--sans);font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);margin-bottom:28px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.card{border:1px solid #16130d26;padding:26px;background:var(--net-bg);}
+.card h3{font-size:19px;margin-bottom:10px;}
+.card p{font-size:14.5px;color:#4a4335;}
+.tag{display:inline-block;margin-top:16px;font-family:var(--sans);font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border:1px solid var(--net-bordeaux);color:var(--net-bordeaux);}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;}
+.sw{min-height:130px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;font-family:var(--sans);border:1px solid #16130d18;}
+.sw b{font-size:13.5px;letter-spacing:.5px;}
+.sw small{font-size:10.5px;opacity:.85;display:block;margin-top:4px;line-height:1.5;}
+.sw--ethics{background:var(--ethics-bg);}.sw--ethics b{color:var(--ethics-core);}
+.sw--editions{background:var(--ed-base);}.sw--editions b{color:var(--ed-gold);}
+.sw--pub{background:var(--pub-green);}
+.sw--archiv{background:var(--archiv-bg);color:var(--archiv-ink);}.sw--archiv b{color:#8a7a45;}
+.sw--net{background:var(--net-ink);}.sw--net b{color:var(--net-bg);}
+.sw--burgund{background:var(--panel-burgund);}.sw--burgund b{color:var(--panel-cream);}
+.sw--teal{background:var(--shop-teal);}
+.sw--gmbh{background:var(--gmbh-dark);}.sw--gmbh b{color:#4cc98a;}
+.hex{font-family:ui-monospace,monospace;font-size:10px;opacity:.8;}
+.artstrip{display:flex;flex-wrap:wrap;gap:0;border:1px solid #16130d26;}
+.artstrip div{flex:1 1 80px;min-height:110px;display:flex;align-items:flex-end;padding:10px;color:#fff;font-family:var(--sans);font-size:10px;letter-spacing:.5px;writing-mode:vertical-rl;transform:rotate(180deg);}
+.note{font-size:14px;color:#4a4335;margin-top:18px;max-width:760px;}
+.biblio{background:#0d0d0d;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;}
+.bcard{background:#151515;border-radius:6px;padding:0 0 14px;overflow:hidden;color:#eee;}
+.bcard .bar{height:5px;}
+.bcard .body{padding:16px 14px 0;}
+.bcard h4{font-family:var(--sans);font-size:13px;letter-spacing:.5px;margin-bottom:6px;}
+.bcard p{font-size:12px;color:#999;line-height:1.5;}
+.bcard .foot{margin-top:12px;font-family:var(--sans);font-size:10px;color:#666;letter-spacing:1px;text-transform:uppercase;}
+.bar--v{background:var(--biblio-violet);}.bar--b{background:var(--biblio-blue);}
+.bar--r{background:var(--biblio-red);}.bar--o{background:var(--biblio-olive);}
+.bar--g{background:var(--biblio-green);}
+.demo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+.btn{display:inline-block;padding:11px 24px;border-radius:40px;font:600 13px/1 var(--sans);border:1px solid transparent;letter-spacing:.5px;}
+.btn--primary{background:var(--net-ink);color:var(--net-bg);}
+.btn--ghost{background:transparent;border-color:var(--net-ink);color:var(--net-ink);}
+.btn--ethics{background:var(--ethics-core);color:#fff;}
+.btn--editions{background:var(--ed-base);color:var(--ed-gold);}
+.btn--pub{background:var(--pub-green);color:#fff;}
+.btn--archiv{background:var(--archiv-btn);color:var(--archiv-bg);}
+.btn--kantig{border-radius:0;background:var(--net-bordeaux);color:var(--panel-cream);}
+.badge{display:inline-block;padding:6px 16px;border-radius:4px;font:700 11px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;}
+.badge--green{background:var(--badge-green);color:#fff;}
+.badge--amber{background:var(--badge-amber);color:#3d2a10;}
+.panel-sky{background:var(--panel-sky);padding:26px;border-radius:6px;font-size:15.5px;margin-top:22px;max-width:760px;}
+.panel-burgund{background:var(--panel-burgund);color:var(--panel-cream);padding:30px;margin-top:22px;max-width:760px;}
+.panel-burgund h4{font-size:22px;margin-bottom:10px;}
+.panel-burgund .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.chipbtn{border:1px solid var(--panel-cream);color:var(--panel-cream);padding:7px 16px;border-radius:30px;font:600 12px var(--sans);}
+.typo div{border-bottom:1px solid #16130d18;padding:16px 0;}
+.t-display{font-size:52px;font-weight:300;}
+.t-display em{font-weight:600;}
+.t-h1{font-size:34px;font-weight:600;}
+.t-h2{font-size:26px;font-weight:400;font-style:italic;}
+.t-body{font-size:17px;max-width:640px;}
+.t-cap{font-family:var(--sans);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--net-mute);}
+.final{padding:60px 0;}
+.final h2{font-size:26px;margin-bottom:12px;}
+.final p{max-width:680px;font-size:16px;}
+footer{padding:26px 0;font-family:var(--sans);font-size:12px;color:var(--net-mute);border-top:1px solid #16130d22;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+@media(max-width:640px){.wrap{padding:0 20px;}.mh-top{flex-direction:column;gap:5px;}.t-display{font-size:40px;}}
 </style>
 </head>
 <body>
@@ -92,48 +114,103 @@
   </header>
 
   <div class="intro">
-    <h2>Der grafische Hub des Sajon-Oekosystems.</h2>
-    <p>Sajon Design ist die Design-Sparte der Sajon GmbH — ein rein digitaler Node, der saemtliche visuellen Workflows bedient: Farbstudien und Paletten, Buttons und Bausteine, Cover und Titelblaetter, Fonts und Schriftsatz, Logos und Ueberschriften, kreativ-kiinstlerisches Webdesign, Printvorlagen und eine Lernwerkstatt fuer moderne aesthetische Workflow-Planung.</p>
-    <p class="small">Verknuepft mit dem Oekosystem ausschliesslich ueber GitHub — keine Kontaktkanale, keine Ortsangaben. Alles ist Code, Token, Template.</p>
+    <h2>Der grafische Hub des Sajon-Ökosystems.</h2>
+    <p>Sajon Design ist die Design-Sparte der Sajon GmbH — ein rein digitaler Node, der sämtliche visuellen Workflows bedient: Farbstudien und Paletten, Buttons und Bausteine, Cover und Titelblätter, Fonts und Schriftsatz, Logos und Überschriften, kreativ-künstlerisches Webdesign, Printvorlagen und eine Lernwerkstatt für moderne ästhetische Workflow-Planung.</p>
+    <p class="small">Verknüpft mit dem Ökosystem ausschließlich über GitHub — alles ist Code, Token, Template. Zwischenstand v1.2, aus 60 Screenshots extrahiert und dokumentiert.</p>
   </div>
 
-  <section id="felder">
-    <div class="sec-label">§ 1 — Leistungsfelder</div>
-    <div class="grid">
-      <div class="card"><h3>Logo & Marke</h3><p>Wortmarken, Signets, Icon-Sets und digitale Markenfuehrung fuer die Sajon-Sparten.</p><span class="tag">Identity</span></div>
-      <div class="card"><h3>Cover & Titelblatt</h3><p>Ebook-Cover im einheitlichen Raster — Signet, Titel, Verlagszeile — je Band in seiner Palette.</p><span class="tag">Print & EPUB</span></div>
-      <div class="card"><h3>Fonts & Schriftsatz</h3><p>Hausschrift-Entwicklung, News-Roman-Richtung, Schriftbloecke und Typo-Skalen.</p><span class="tag">Typography</span></div>
-      <div class="card"><h3>Web-Bausteine</h3><p>Buttons, Karten, Cover-Raster, Badges und Formulare als token-basierte CSS-Klassen.</p><span class="tag">Components</span></div>
-      <div class="card"><h3>Bildgenerierung</h3><p>Kreative Bildarbeit und Kampagnen-Motive, abgestimmt auf die Haus-Paletten.</p><span class="tag">Imagery</span></div>
-      <div class="card"><h3>Lernwerkstatt</h3><p>Dokumentierte Farbstudien und Workflow-Ausgestaltung als lebendige Referenz.</p><span class="tag">Workshop</span></div>
-    </div>
-  </section>
-
   <section id="atlas">
-    <div class="sec-label">§ 2 — Haus-Atlas · die Sparten-Paletten</div>
-    <div class="grid">
-      <div class="swatch sw-ethics"><div><b>Ethics Framework</b><small>Nacht-Violett · #1A1428 / #7C5CFF</small></div></div>
-      <div class="swatch sw-editions"><div><b>Sajon Editions</b><small>Petrol/Gelb · #0D2B3E / #F2C200</small></div></div>
-      <div class="swatch sw-pub"><div><b>Sajon Publishing</b><small>Smaragd · #26965E</small></div></div>
-      <div class="swatch sw-archiv"><div><b>Lebendiges Archiv</b><small>Creme/Gold · #E7DACA / #BEAA72</small></div></div>
-      <div class="swatch sw-net"><div><b>Sajon Net</b><small>Tusche/Papier · #16130D / #F4F0E5</small></div></div>
-      <div class="swatch sw-burgund"><div><b>Burgund-Panel</b><small>Archiv-Sub · #6A3E3D</small></div></div>
+    <div class="sec-label">§ 1 — Haus-Atlas · die Sparten-Paletten</div>
+    <div class="swatches">
+      <div class="sw sw--ethics"><b>Ethics Framework</b><small>Nacht-Violett<br><span class="hex">#1A1428 · #7C5CFF</span></small></div>
+      <div class="sw sw--editions"><b>Sajon Editions</b><small>Petrol/Gold<br><span class="hex">#0A1B2B · #97873A</span></small></div>
+      <div class="sw sw--pub"><b>Sajon Publishing</b><small>Smaragd<br><span class="hex">#26965E · #15201A</span></small></div>
+      <div class="sw sw--archiv"><b>Lebendiges Archiv</b><small>Creme/Gold<br><span class="hex">#E7DACA · #BEAA72</span></small></div>
+      <div class="sw sw--net"><b>Sajon Net</b><small>Tusche/Papier<br><span class="hex">#16130D · #F4F0E5</span></small></div>
+      <div class="sw sw--burgund"><b>Burgund-Panel</b><small>Archiv-Sub<br><span class="hex">#6A3E3D</span></small></div>
+      <div class="sw sw--teal"><b>Shop-Teal</b><small>Linienkunst<br><span class="hex">#1DA483</span></small></div>
+      <div class="sw sw--gmbh"><b>GmbH Dark</b><small>Dark-Variante<br><span class="hex">#13281B · #117851</span></small></div>
     </div>
-    <div class="chips">
-      <span class="chip"><b style="color:var(--sajon-ethics-core)">·</b> archiv.sajon.shop</span>
-      <span class="chip"><b style="color:var(--sajon-editions-base)">·</b> editions.sajon</span>
-      <span class="chip"><b style="color:var(--sajon-pub-green)">·</b> Sajon Publishing</span>
-      <span class="chip"><b style="color:var(--sajon-net-ink)">·</b> sajon.net</span>
-      <span class="chip"><b style="color:var(--sajon-editions-blue)">·</b> jonason.ch</span>
+    <p class="note">Jeder Token im Haus-Atlas trägt seine Quelle — Screenshot-Sample oder Euria-Referenz. Wo beides vorlag, gilt der Screenshot.</p>
+  </section>
+
+  <section id="kunst">
+    <div class="sec-label">§ 2 — Lichtfarbenkunst · die kreative Palette</div>
+    <div class="artstrip">
+      <div style="background:#6E5837">Ocker</div>
+      <div style="background:#8D270E">Rost</div>
+      <div style="background:#379768">Grün</div>
+      <div style="background:#370171">Juwel</div>
+      <div style="background:#010137">Nacht</div>
+      <div style="background:#366C97">Stahl</div>
+      <div style="background:#752A24">Sunset</div>
+      <div style="background:#E9B758;color:#3a2a08">Gelb</div>
+      <div style="background:#846436">Ember</div>
+      <div style="background:#D45763">Rose</div>
+      <div style="background:#442340">Plum</div>
+    </div>
+    <p class="note">Erdige und juwelhafte Töne aus den Collagen der Lichtfarbenkunst — der kreative Gegenpol zum Editions-Stil, für Kampagnen, Experimente und künstlerisches Webdesign. Die Gesamtpalette wächst organisch aus den Einzelpaletten.</p>
+  </section>
+
+  <section id="biblio">
+    <div class="sec-label">§ 3 — BibLioSum · Kategorie-Farbkodierung</div>
+    <div class="biblio">
+      <div class="bcard"><div class="bar bar--v"></div><div class="body"><h4>Spiritual</h4><p>Shamanism, spirituelle Kulturen, Meditations-Traditionen.</p><div class="foot">BS · #862C8F</div></div></div>
+      <div class="bcard"><div class="bar bar--b"></div><div class="body"><h4>Logic</h4><p>Höhere Mathematik, Logik, formale Systeme.</p><div class="foot">BS · #425980</div></div></div>
+      <div class="bcard"><div class="bar bar--r"></div><div class="body"><h4>Literary</h4><p>Genies der Literaturgeschichte, Kanon, Klassiker.</p><div class="foot">BS · #8D465C</div></div></div>
+      <div class="bcard"><div class="bar bar--o"></div><div class="body"><h4>Cultural</h4><p>Kulturwissenschaft, Identität, postkoloniale Studien.</p><div class="foot">BS · #C1BB78</div></div></div>
+      <div class="bcard"><div class="bar bar--g"></div><div class="body"><h4>Religion</h4><p>Religionsvergleich, Taoismus, Zhuangzi.</p><div class="foot">BS · #44785C</div></div></div>
+    </div>
+    <p class="note">Thematische Farbcodierung als Schwestersystem zum Archiv-Tag-System — Farbbalken tragen die Kategorie, die Card bleibt ruhig.</p>
+  </section>
+
+  <section id="komponenten">
+    <div class="sec-label">§ 4 — Komponenten · token-basiert</div>
+    <div class="demo">
+      <span class="btn btn--primary">Primär</span>
+      <span class="btn btn--ghost">Geist</span>
+      <span class="btn btn--ethics">Ethics</span>
+      <span class="btn btn--editions">Editions</span>
+      <span class="btn btn--pub">Publishing</span>
+      <span class="btn btn--archiv">Archiv</span>
+      <span class="btn btn--kantig">Print kantig</span>
+    </div>
+    <div class="demo" style="margin-top:18px">
+      <span class="badge badge--green">Dienstleistungen</span>
+      <span class="badge badge--green">Editionen</span>
+      <span class="badge badge--amber">Empfehlungen</span>
+      <span class="badge badge--amber">Als EPUB und PDF</span>
+    </div>
+    <div class="panel-sky">Der Platz bleibt offen: weitere Blätter, Bibliotheksbilder und Naturmotive kommen dazu — und mit ihnen Vertiefung, Anregung und Ruhe.</div>
+    <div class="panel-burgund">
+      <h4>Die lebende Substanz hinter den Säulen</h4>
+      <p>Jede Säule ruht auf kuratierten Werken. Durchsuchbar, gefiltert nach Zweig, Typ oder Jahr.</p>
+      <div class="chips"><span class="chipbtn">Gesamte Bibliothek</span><span class="chipbtn">Archivistik</span><span class="chipbtn">Bibliothekswissenschaft</span><span class="chipbtn">Informationswissenschaft</span></div>
     </div>
   </section>
 
-  <div class="final" id="kontakt"><div class="wrap">
+  <section id="typo">
+    <div class="sec-label">§ 5 — Typo-Skala · Source Serif 4</div>
+    <div class="typo">
+      <div class="t-display">Sajon<em>·Design</em> <span class="t-cap" style="font-size:12px">— Display, News-Roman-Richtung</span></div>
+      <div class="t-h1">Die neue Art, wie wir Bücher lesen, entsteht <span style="color:var(--net-bordeaux)">vor unseren Augen</span>.</div>
+      <div class="t-h2">Mündlichkeit als zweites Archiv</div>
+      <div class="t-body">Die Video-Notes sprechen, was die Text-Notizen schreiben — gleiche Stimme, anderes Medium. Fließtext 17px, Zeilenhöhe 1.62, maximale Zeilenlänge ~65 Zeichen.</div>
+      <div class="t-cap">Caption · Expansions-Anstösse · spaced Caps</div>
+    </div>
+  </section>
+
+  <div class="final">
     <h2>Workflow-Anbindung</h2>
-    <p>Design-Aufgaben laufen ueber das GitHub-Repo: Tokens, Templates, Komponenten und Belegstuecke werden dort versioniert und mit den Sajon-Sparten geteilt.</p>
-    <a class="btn" href="https://github.com/jonason92/sajon-design">Projekt auf GitHub</a>
-  </div></div>
+    <p>Design-Aufgaben laufen über das GitHub-Repo: Tokens, Templates, Komponenten und Belegstücke werden dort versioniert und mit den Sajon-Sparten geteilt. Ältere Versionen werden archiviert, nie gelöscht.</p>
+    <div class="demo" style="margin-top:20px"><a class="btn btn--primary" href="https://github.com/jonason92/sajon-design">Projekt auf GitHub</a></div>
+  </div>
 </div>
-<footer><div class="wrap">Sajon Design · eine Sparte der Sajon GmbH · digitaler Hub · MMXXVI</div></footer>
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 40px;max-width:1120px;">
+    <span>Sajon Design · eine Sparte der Sajon GmbH · digitaler Hub</span>
+    <span>Haus-Atlas v1.2 · MMXXVI</span>
+  </div>
+</footer>
 </body>
 </html>
