@@ -1,9 +1,9 @@
 /* ============================================================
-   Sajon Design Tokens — v1.3 (Haus-Atlas + Jungle)
-   Stand 2026-12-05 (v1.3: Jungle-Spezialkategorie Naturinformatik)
+   Sajon Design Tokens — v1.4 (Haus-Atlas + Jungle + Vulkan)
+   Stand 2026-12-05 (v1.4: Vulkan-Spezialkategorie Naturinformatik)
    [SHOT]=Screenshot-Sample (Median, Toleranz ~+-8),
-   [EURIA]=unverifiziert, [JGL]=Jungle-Entwurf (kuratiert, noch
-   screenshot-ungeprueft). Details: docs/farbstudie-*.
+   [EURIA]=unverifiziert, [JGL]/[VLN]=kuratiert, noch
+   screenshot-ungeprueft. Details: docs/farbstudie-*.
    ============================================================ */
 
 :root {
@@ -73,53 +73,43 @@
   --sd-biblio-olive:  #C1BB78; /* [SHOT R3] Cultural Studies */
   --sd-biblio-green:  #44785C; /* [SHOT R3, kleines n] Comparative Religion */
 
-  /* ---- JUNGLE — Spezialkategorie Naturinformatik (v1.3) ----
+  /* ---- JUNGLE — Spezialkategorie Naturinformatik ----
      Organischer Pflanzenfarb-Strom: Hellgruen -> Bluetenstaub/
      Mattgelb -> Fluss-Tuerkis -> Wasserblau -> Tiefenblau ->
      Dunkelgruen -> Wald/Lichtung -> Pflanzen-/Blumengruen ->
-     Blueten-Regenbogen. Kuratiert als Farbexpedition (Humboldt-
-     Skizzenbuch); Reihenfolge = Fluss des Farbwandels. [JGL] */
-  /* Hellgruen — junger Austrieb */
+     Blueten-Regenbogen. Reihenfolge = Fluss des Farbwandels. [JGL] */
   --sd-jgl-shoot-1: #E4F2C9;   /* Chlorophyll alpha */
   --sd-jgl-shoot-2: #DDE9B8;   /* Chlorophyll beta */
   --sd-jgl-shoot-3: #C9DCA0;   /* Knospengruen */
   --sd-jgl-shoot-4: #AECB86;   /* Mooshell */
-  /* Bluetenstaub / Mattgelb */
   --sd-jgl-pollen-1: #F8F3D2;  /* Staubgefaess hell */
   --sd-jgl-pollen-2: #F5EDB9;  /* Bluetenstaub */
   --sd-jgl-pollen-3: #E9DC8F;  /* Mattgelb */
   --sd-jgl-pollen-4: #DCCB72;  /* Herbarium */
   --sd-jgl-pollen-5: #CBB45E;  /* Pollen tief */
-  /* Fluss-Tuerkis */
   --sd-jgl-river-1: #A8D8C8;   /* Flussschaum */
   --sd-jgl-river-2: #93D6D0;   /* Glasharmtuerkis */
   --sd-jgl-river-3: #7FC8B5;   /* Flussmitte */
   --sd-jgl-river-4: #5FB7A8;   /* Stroemung */
-  /* Wasserblau */
-  --sd-jgl-water-1: #6FA8C9;   /* hell */
-  --sd-jgl-water-2: #4E88B0;   /* mittel */
-  --sd-jgl-water-3: #3E729B;   /* tief */
-  /* Tiefenblau — ganz ruhig, tiefenentspannend */
+  --sd-jgl-water-1: #6FA8C9;
+  --sd-jgl-water-2: #4E88B0;
+  --sd-jgl-water-3: #3E729B;
   --sd-jgl-deep-1:  #2A5A86;   /* Tiefe I */
   --sd-jgl-deep-2:  #1F4A74;   /* Tiefe II */
   --sd-jgl-deep-3:  #163A5F;   /* Tiefe III */
   --sd-jgl-deep-4:  #0F2C4A;   /* Tiefe IV · Stille */
-  /* Dunkelgruen — Dschungelnacht */
   --sd-jgl-night-1: #1B4635;
   --sd-jgl-night-2: #14352A;
-  --sd-jgl-night-3: #0E2B20;   /* tiefster Gruengrund */
-  /* Wald / Waldlichtung */
+  --sd-jgl-night-3: #0E2B20;
   --sd-jgl-wood-1:  #24563E;   /* Wald geschlossen */
   --sd-jgl-wood-2:  #2F6B4A;   /* Waldmitte */
   --sd-jgl-wood-3:  #3B8156;   /* Waldrand */
   --sd-jgl-clear-1: #6FA96B;   /* Lichtung */
   --sd-jgl-clear-2: #93BE82;   /* Lichtung hell */
-  /* Pflanzen- & Blumengruen */
   --sd-jgl-leaf-1:  #4A8B4C;   /* Stengelgruen */
   --sd-jgl-leaf-2:  #5C9A5B;   /* Blumengruen */
   --sd-jgl-leaf-3:  #7FB069;   /* Kraeutergruen */
   --sd-jgl-leaf-4:  #86BC6E;   /* Sprossgruen */
-  /* Blueten-Regenbogen */
   --sd-jgl-bloom-red:    #C83E4D;  /* Hibiskus */
   --sd-jgl-bloom-orange: #E08A3C;  /* Sonnenhut */
   --sd-jgl-bloom-yellow: #F2D44F;  /* Primel */
@@ -127,6 +117,36 @@
   --sd-jgl-bloom-blue:   #5B7FC4;  /* Vergissmeinnicht */
   --sd-jgl-bloom-violet: #8A5AB8;  /* Orchidee */
   --sd-jgl-bloom-pink:   #D45763;  /* Alpenrose */
+
+  /* ---- VULKAN — Spezialkategorie Naturinformatik (v1.4) ----
+     Feuer-Strom: Basalt/Obsidian -> Glut -> Lava -> Magma-Gold/
+     Schwefel -> Rauch/Asche/Bims -> Mineral-Regenbogen. [VLN] */
+  --sd-vln-basalt-1: #3A3438;  /* Basalt */
+  --sd-vln-basalt-2: #2A272B;  /* Basalt tief */
+  --sd-vln-obsidian: #1B1A1C;  /* vulkanisches Glas */
+  --sd-vln-ember-1:  #8C3A15;  /* Glut hell */
+  --sd-vln-ember-2:  #6B2E17;  /* Glutkern */
+  --sd-vln-ember-3:  #4A2418;  /* Glut tief */
+  --sd-vln-lava-1:   #E8752A;  /* Lava frisch */
+  --sd-vln-lava-2:   #E2542A;  /* Lava (Kreuzung mit art-rust Richtung) */
+  --sd-vln-lava-3:   #C4451A;  /* Lava dicht */
+  --sd-vln-lava-4:   #A63612;  /* Lavakruste */
+  --sd-vln-magma-1:  #F5C453;  /* Magma-Gold */
+  --sd-vln-magma-2:  #F2A541;  /* Magma-Amber */
+  --sd-vln-sulfur-1: #E8D44F;  /* Schwefelbluete */
+  --sd-vln-sulfur-2: #D9B93E;  /* Schwefel tief */
+  --sd-vln-ash-1:    #C9C2B8;  /* Asche hell */
+  --sd-vln-ash-2:    #9A938B;  /* Aschengrau */
+  --sd-vln-ash-3:    #6E6A66;  /* Rauchgrau */
+  --sd-vln-pumice-1: #F2EAD9;  /* Tuff */
+  --sd-vln-pumice-2: #E8DFCF;  /* Bims */
+  --sd-vln-min-cinnabar:  #D24525; /* Zinnober */
+  --sd-vln-min-sulfur:    #E8D44F; /* Schwefel */
+  --sd-vln-min-malachite: #3FA46A; /* Malachit */
+  --sd-vln-min-azurite:   #2B5EA7; /* Azurit */
+  --sd-vln-min-amethyst:  #7A4B9E; /* Amethyst */
+  --sd-vln-min-hematite:  #5E4B4B; /* Haematit */
+  --sd-vln-min-calcite:   #EDE6DA; /* Kalzit */
 
   /* ---- Anthroposophia — PLATZHALTER ----
      TODO: Farbstudie nachliefern, wenn Auftritt-Screens vorliegen. */
