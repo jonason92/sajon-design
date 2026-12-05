@@ -1,0 +1,20 @@
+/* Sajon Design Tokens — v0 DRAFT
+   Entscheidungen pro Token werden im README/docs begruendet.
+   Alte Versionen -> altversionen/ (nie loeschen). */
+
+:root {
+  /* Farbpalette — v0: Platzhalter, aus Euria-Example-Sheets zu extrahieren + pruefen */
+  --sd-color-primary:   #000000;  /* TODO: primary aus Example Sheets */
+  --sd-color-secondary: #000000;  /* TODO */
+  --sd-color-accent:    #000000;  /* TODO */
+  --sd-color-bg:        #ffffff;  /* TODO */
+  --sd-color-text:      #1a1a1a;  /* TODO */
+
+  /* Typo-Skala — v0 Draft */
+  --sd-font-body:  system-ui, sans-serif;  /* TODO: finaler Font-Stack */
+  --sd-text-base:  1rem;
+  --sd-text-scale: 1.25;                     /* modular scale */
+
+  /* Spacing — v0 Draft */
+  --sd-space-unit: 0.5rem;
+}
