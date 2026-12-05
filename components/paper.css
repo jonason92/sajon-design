@@ -1,0 +1,47 @@
+/* ============================================================
+   components/paper.css — Papier-Lagen (Sajon Design v1.4)
+   Lesbarkeits-Regel: Text liegt IMMER auf Papier, nie direkt
+   auf einem Farbstrom. Padding >= 40px, keine Form schneidet
+   Text ab. Verwendet in site/jungle.html, site/vulkan.html.
+   ============================================================ */
+
+/* Basis-Lage: organisch gerundet, grosszuegig gepolstert */
+.paper{
+  position:relative;z-index:1;
+  padding:64px 58px;margin:70px 0;
+  border-radius:60px 90px 55px 85px/80px 55px 85px 60px;
+  box-shadow:0 24px 60px #0e2b2055;
+}
+
+/* Schneeweiss: glitzernd, papiertauglich */
+.paper--snow{
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 12%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 82%, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 65%, #ffffff 0 2px, transparent 3px),
+    linear-gradient(140deg,#FDFDFB,#F5F7F2 60%,#EDF2E8);
+}
+.paper--snow::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,#ffffffb8 46%,transparent 58%);
+  background-size:250% 100%;animation:glitter 14s ease-in-out infinite;
+}
+@keyframes glitter{0%,60%{background-position:120% 0}90%,100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){.paper--snow::after{animation:none;}}
+
+/* Gealtertes Papier: beige/brauntoenig, Flecken-Wolken */
+.paper--aged{
+  background:
+    radial-gradient(28% 22% at 82% 88%, #B99B6B22 0, transparent 70%),
+    radial-gradient(20% 16% at 8% 10%, #8A6F4830 0, transparent 70%),
+    radial-gradient(16% 14% at 90% 20%, #C7A87A26 0, transparent 70%),
+    linear-gradient(150deg,#EFE3C8,#E7D6B4 55%,#DCC79E);
+}
+
+/* Text-Auszeichnungen auf den Lagen */
+.paper .sec-label{font:11.5px var(--sans,system-ui,sans-serif);letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux,#8C382C);margin-bottom:18px;}
+.paper--aged .sec-label{color:#7a5b2e;}
+.paper--aged .lede{color:#4d4028;}
+
+@media(max-width:640px){.paper{padding:40px 26px;margin:44px 0;}}

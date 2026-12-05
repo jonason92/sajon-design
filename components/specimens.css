@@ -1,0 +1,32 @@
+/* ============================================================
+   components/specimens.css — Humboldt-Specimen & Trennformen
+   Feldnotiz-Stil: runde Farbprobe + Botanik-Name + Hex +
+   Verwendung. Gestrichelte Linien statt harter Rahmen.
+   Verwendet in site/jungle.html, site/vulkan.html.
+   ============================================================ */
+
+.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;margin-top:36px;}
+.spec{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px dashed #16130d2a;}
+.spec:last-child{border-bottom:none;}
+.dot{width:52px;height:52px;border-radius:50% 46% 52% 48%/48% 52% 46% 52%;flex:none;box-shadow:inset 0 -6px 12px #00000022, 0 4px 10px #00000026;}
+.spec b{font-size:16px;font-weight:600;display:block;}
+.spec .hex{font:12px var(--sans,system-ui,sans-serif);color:#66604e;letter-spacing:.5px;}
+.spec .use{font-size:13px;font-style:italic;color:#5b5340;display:block;}
+
+/* Gepunkteter Blatt-Trenner (SVG-Pfad im Markup, Klasse am svg) */
+.leaf-div{display:block;width:100%;height:64px;position:relative;z-index:1;}
+
+/* Dunkle Notiz-Lage fuer Tiefen-/Glutabschnitte: Text hell auf dunkel,
+   steht selbst wie eine Papier-Lage auf dem Strom */
+.depth-note{background:#0F2C4A;color:#DFEBF5;border-radius:50px 70px 48px 66px/64px 46px 62px 50px;
+  padding:40px 46px;max-width:760px;margin:56px auto;font-size:17px;box-shadow:0 18px 46px #0f2c4a77;position:relative;z-index:1;}
+.depth-note b{font-weight:600;}
+
+/* Blueten/Mineral-Drehform: Bluetenblatt bzw. Kristall mit Hover-Drehung */
+.blooms{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;justify-content:center;}
+.bloom{text-align:center;width:120px;}
+.bloom .petal{width:86px;height:86px;margin:0 auto 10px;border-radius:50% 50% 50% 6px;transform:rotate(45deg);
+  box-shadow:inset 0 -8px 16px #00000024, 0 6px 14px #00000030;transition:transform .4s;}
+.bloom:hover .petal{transform:rotate(225deg);}
+.bloom b{font-size:13.5px;font-weight:600;}
+.bloom span{font:10.5px var(--sans,system-ui,sans-serif);color:#66604e;display:block;}
