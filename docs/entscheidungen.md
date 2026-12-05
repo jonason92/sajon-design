@@ -67,3 +67,19 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   alles respektiert prefers-reduced-motion.
 - tokens.css v1.3: --sd-jgl-* Block (33 Tokens) angehaengt, Marker [JGL]
   (kuratiert, screenshot-ungeprueft).
+
+## 2026-12-05 — v1.5 Vulkan + Komponenten-Extraktion (Nutzeranweisung)
+- Extraktion: components/paper.css (Papier-Lagen), components/specimens.css
+  (Humboldt-Specimen, Trennformen, Blueten/Kristall-Drehform), components/river.css
+  (.mist Atem, .river Strom, .river-cap) — wiederverwendbarer Naturinformatik-
+  Baukasten, aus jungle.html/vulkan.html destilliert.
+- Neue Unterseite site/vulkan.html: Feuer-Expeditionsatlas, Schwester des
+  Jungles. Beruhigende Steigerung als vertikaler Strom: Basalt/Obsidian ->
+  Glut -> Lava -> Magma-Gold/Schwefel -> Rauch/Asche/Bims -> Mineral-Regenbogen
+  (7 Kristalle: Zinnober, Schwefel, Malachit, Azurit, Amethyst, Haematit, Kalzit).
+  Gleiche Papier-Lagen, Specimen-Form und Strom-Mechanik wie der Jungle;
+  .ember-note als Glut-Schwester der .depth-note. Footer-Farbe kontextabhaengig
+  (heller Strom -> dunkler Footer-Text).
+- tokens.css v1.4: --sd-vln-* Block (26 Tokens), Marker [VLN].
+- Navigation: index.html (beide Dropdowns), jungle.html und atelier.html
+  verlinken Vulkan; vulkan.html verlinkt Jungle.
