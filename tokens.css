@@ -1,8 +1,9 @@
 /* ============================================================
-   Sajon Design Tokens — v1.2 (Haus-Atlas)
-   Stand 2026-12-05 (R3: +20 Screenshots, BibLioSum + Kunst-R3)
+   Sajon Design Tokens — v1.3 (Haus-Atlas + Jungle)
+   Stand 2026-12-05 (v1.3: Jungle-Spezialkategorie Naturinformatik)
    [SHOT]=Screenshot-Sample (Median, Toleranz ~+-8),
-   [EURIA]=unverifiziert. Details: docs/farbstudie-*.
+   [EURIA]=unverifiziert, [JGL]=Jungle-Entwurf (kuratiert, noch
+   screenshot-ungeprueft). Details: docs/farbstudie-*.
    ============================================================ */
 
 :root {
@@ -71,6 +72,61 @@
   --sd-biblio-red:    #8D465C; /* [SHOT R3] Literary History */
   --sd-biblio-olive:  #C1BB78; /* [SHOT R3] Cultural Studies */
   --sd-biblio-green:  #44785C; /* [SHOT R3, kleines n] Comparative Religion */
+
+  /* ---- JUNGLE — Spezialkategorie Naturinformatik (v1.3) ----
+     Organischer Pflanzenfarb-Strom: Hellgruen -> Bluetenstaub/
+     Mattgelb -> Fluss-Tuerkis -> Wasserblau -> Tiefenblau ->
+     Dunkelgruen -> Wald/Lichtung -> Pflanzen-/Blumengruen ->
+     Blueten-Regenbogen. Kuratiert als Farbexpedition (Humboldt-
+     Skizzenbuch); Reihenfolge = Fluss des Farbwandels. [JGL] */
+  /* Hellgruen — junger Austrieb */
+  --sd-jgl-shoot-1: #E4F2C9;   /* Chlorophyll alpha */
+  --sd-jgl-shoot-2: #DDE9B8;   /* Chlorophyll beta */
+  --sd-jgl-shoot-3: #C9DCA0;   /* Knospengruen */
+  --sd-jgl-shoot-4: #AECB86;   /* Mooshell */
+  /* Bluetenstaub / Mattgelb */
+  --sd-jgl-pollen-1: #F8F3D2;  /* Staubgefaess hell */
+  --sd-jgl-pollen-2: #F5EDB9;  /* Bluetenstaub */
+  --sd-jgl-pollen-3: #E9DC8F;  /* Mattgelb */
+  --sd-jgl-pollen-4: #DCCB72;  /* Herbarium */
+  --sd-jgl-pollen-5: #CBB45E;  /* Pollen tief */
+  /* Fluss-Tuerkis */
+  --sd-jgl-river-1: #A8D8C8;   /* Flussschaum */
+  --sd-jgl-river-2: #93D6D0;   /* Glasharmtuerkis */
+  --sd-jgl-river-3: #7FC8B5;   /* Flussmitte */
+  --sd-jgl-river-4: #5FB7A8;   /* Stroemung */
+  /* Wasserblau */
+  --sd-jgl-water-1: #6FA8C9;   /* hell */
+  --sd-jgl-water-2: #4E88B0;   /* mittel */
+  --sd-jgl-water-3: #3E729B;   /* tief */
+  /* Tiefenblau — ganz ruhig, tiefenentspannend */
+  --sd-jgl-deep-1:  #2A5A86;   /* Tiefe I */
+  --sd-jgl-deep-2:  #1F4A74;   /* Tiefe II */
+  --sd-jgl-deep-3:  #163A5F;   /* Tiefe III */
+  --sd-jgl-deep-4:  #0F2C4A;   /* Tiefe IV · Stille */
+  /* Dunkelgruen — Dschungelnacht */
+  --sd-jgl-night-1: #1B4635;
+  --sd-jgl-night-2: #14352A;
+  --sd-jgl-night-3: #0E2B20;   /* tiefster Gruengrund */
+  /* Wald / Waldlichtung */
+  --sd-jgl-wood-1:  #24563E;   /* Wald geschlossen */
+  --sd-jgl-wood-2:  #2F6B4A;   /* Waldmitte */
+  --sd-jgl-wood-3:  #3B8156;   /* Waldrand */
+  --sd-jgl-clear-1: #6FA96B;   /* Lichtung */
+  --sd-jgl-clear-2: #93BE82;   /* Lichtung hell */
+  /* Pflanzen- & Blumengruen */
+  --sd-jgl-leaf-1:  #4A8B4C;   /* Stengelgruen */
+  --sd-jgl-leaf-2:  #5C9A5B;   /* Blumengruen */
+  --sd-jgl-leaf-3:  #7FB069;   /* Kraeutergruen */
+  --sd-jgl-leaf-4:  #86BC6E;   /* Sprossgruen */
+  /* Blueten-Regenbogen */
+  --sd-jgl-bloom-red:    #C83E4D;  /* Hibiskus */
+  --sd-jgl-bloom-orange: #E08A3C;  /* Sonnenhut */
+  --sd-jgl-bloom-yellow: #F2D44F;  /* Primel */
+  --sd-jgl-bloom-green:  #5C9A5B;  /* Blattbluete */
+  --sd-jgl-bloom-blue:   #5B7FC4;  /* Vergissmeinnicht */
+  --sd-jgl-bloom-violet: #8A5AB8;  /* Orchidee */
+  --sd-jgl-bloom-pink:   #D45763;  /* Alpenrose */
 
   /* ---- Anthroposophia — PLATZHALTER ----
      TODO: Farbstudie nachliefern, wenn Auftritt-Screens vorliegen. */

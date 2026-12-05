@@ -49,3 +49,21 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   Negativ/Gold-Foil), Scroll-over Referenz-Popups (reiner CSS-Hover), Infoboxen,
   Cover-Raster, Shiny-Templates (Juwel Flow, Ember Conic, Ethics Silk, Moss Orb),
   Buttons & Badges aller Sparten.
+
+## 2026-12-05 — v1.4 Jungle-Spezialkategorie Naturinformatik (Nutzeranweisung)
+- Lesbarkeits-Regel: Text liegt immer auf grosszuegig gepolsterten Papier-Lagen
+  (.paper--snow glitzerndes Schneeweiss, .paper--aged gealtertes Beige/Braun) —
+  keine Form schneidet Text ab, Padding >= 40px, keine Texte direkt auf dem
+  Farbstrom.
+- Neue Unterseite site/jungle.html: Farb-Expeditionsatlas mit durchgehendem
+  vertikalem Farbwandel ueber die gesamte Dokumenthoehe (entfaltet sich beim
+  Scrollen): Hellgruen -> Bluetenstaub/Mattgelb -> Fluss-Tuerkis -> Wasserblau
+  -> Tiefenblau (tiefenentspannend) -> Dunkelgruen -> Wald/Waldlichtung ->
+  Pflanzen-/Blumengruen -> Blueten-Regenbogen (7 Blueten mit Botanik-Namen).
+- Stationen statt Boxen: Specimen-Karten (runde Farbprobe + Botanik-Name + Hex
+  + Verwendung) im Humboldt-Skizzenbuch-Stil, gestrichelte Linien statt harter
+  Rahmen, gepunktete Blatt-Trenner.
+- Traumhafte Wandlung: .mist-Atem (28s), .river-Strom (60s background-flow),
+  alles respektiert prefers-reduced-motion.
+- tokens.css v1.3: --sd-jgl-* Block (33 Tokens) angehaengt, Marker [JGL]
+  (kuratiert, screenshot-ungeprueft).
