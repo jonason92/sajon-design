@@ -21,3 +21,11 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
 - Webfont: Source Serif 4 (Display+Fliess) + System-Sans als UI-Begleiter —
   deckt sich mit Euria-Empfehlung und der gewuenschten News-Roman-Richtung
   (nicht 1:1). PT Serif / Libre Baskerville als Fallback notiert.
+
+## 2026-12-05 — tokens.css v1.1 (Runde 2)
+- Editions-Petrol auf #0A1B2B korrigiert (Screenshot schlaegt Euria-Naeherung);
+  Euria-Gelb #F2C200 im Sample nicht gefunden -> deprecated, Gold-Serif ist #97873A.
+- Neue Tokens: shop-teal, badge-green/amber, panel-sky, gmbh-dark/-green,
+  Kunst-Palette --sd-art-* aus den FB-Collagen (Lichtfarbenkunst).
+- Formensprache R2 in docs/farbstudie-runde2.md (Linien-Icons, Kasten, Badges,
+  Dark-Heroes) — Vorlage fuer components/icons.css und Karten-Varianten.

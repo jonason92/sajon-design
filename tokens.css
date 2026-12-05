@@ -1,57 +1,70 @@
 /* ============================================================
-   Sajon Design Tokens — v1 (Haus-Atlas)
-   Stand 2026-12-05
-   Quellen: 20 Screenshots der Sajon-Auftritte (sajon.ch,
-   archiv.sajon.shop, editions.sajon, jonason92.github.io,
-   Sajon Publishing, Ethics Framework, Die Bruecke) +
-   Euria-Chat-Extrakt (nur als Referenz, s. docs/farbstudie).
-   Werte mit [EURIA] sind aus dem Chat uebernommen und noch
-   NICHT verifiziert; Werte mit [SHOT] sind Screenshot-
-   Samples (Median, JPEG-Naeherung, Toleranz ~+-8).
+   Sajon Design Tokens — v1.1 (Haus-Atlas)
+   Stand 2026-12-05 (R2: 20 weitere Screenshots)
+   Quellen: Screenshots der Sajon-Auftritte + Euria-Chat-Extrakt
+   (Referenz, s. docs/farbstudie-*). [SHOT]=Screenshot-Sample
+   (Median, Toleranz ~+-8), [EURIA]=unverifiziert.
    ============================================================ */
 
 :root {
 
   /* ---- Sajon Net / GmbH (sajon.ch) — Tusche auf Papier ---- */
-  --sd-net-bg:      #F4F0E5;   /* [SHOT] warmes Papierweiss */
-  --sd-net-ink:     #16130D;   /* [SHOT] Tusche */
-  --sd-net-bordeaux:#8C382C;   /* [SHOT] Weinrot-Akzent (Ueberschriften/Links) */
-  --sd-net-mute:    #7A7059;   /* [SHOT] Sekundaer-Grauwarm */
+  --sd-net-bg:      #F4F0E5;   /* [SHOT R1] warmes Papierweiss */
+  --sd-net-ink:     #16130D;   /* [SHOT R1] Tusche */
+  --sd-net-bordeaux:#8C382C;   /* [SHOT R1] Weinrot-Akzent */
+  --sd-net-mute:    #7A7059;   /* [SHOT R1] Sekundaer-Grauwarm */
 
   /* ---- Lebendiges Archiv (archiv.sajon.shop) — Creme/Gold ---- */
-  --sd-archiv-bg:   #E7DACA;   /* [SHOT] Creme-Grund */
-  --sd-archiv-gold: #BEAA72;   /* [SHOT] Gold-Zeile (EXPANSIONS-ANSTOESSE) */
-  --sd-archiv-olive:#8A8F5A;   /* [SHOT] grober Sample — noch feinjustieren */
-  --sd-archiv-btn:  #0C4116;   /* [SHOT] Dunkelgruen-Button */
-  --sd-archiv-ink:  #201A12;   /* [SHOT] Fliesstext */
+  --sd-archiv-bg:   #E7DACA;   /* [SHOT R1] Creme-Grund */
+  --sd-archiv-gold: #BEAA72;   /* [SHOT R1] Gold-Zeile EXPANSIONS */
+  --sd-archiv-olive:#8A8F5A;   /* grober Sample — feinjustieren */
+  --sd-archiv-btn:  #0C4116;   /* [SHOT R1] Dunkelgruen-Button */
+  --sd-archiv-ink:  #201A12;   /* [SHOT R1] Fliesstext */
 
   /* ---- Ethics Framework — Nacht-Violett ---- */
-  --sd-ethics-bg:   #1A1428;   /* [SHOT] Dunkelgrund (Median; Band 16112E-21192E) */
+  --sd-ethics-bg:   #1A1428;   /* [SHOT R1] Dunkelgrund (Band 16112E-21192E) */
   --sd-ethics-deep: #2A2050;   /* [EURIA] vertiefter Panel-Ton */
-  --sd-ethics-core: #7C5CFF;   /* [EURIA] leuchtender Kern — primarer Akzent */
-  --sd-ethics-dim:  #5A4699;   /* [SHOT] gedaempftes Violett (UI-Linie/Labels) */
+  --sd-ethics-core: #7C5CFF;   /* [EURIA] leuchtender Kern */
+  --sd-ethics-dim:  #5A4699;   /* [SHOT R1] gedaempftes Violett */
 
-  /* ---- Sajon Editions — Petrol/Gelb/Blau ---- */
-  --sd-editions-base: #0D2B3E; /* [EURIA] Petrol/Tiefblau — noch verifizieren */
-  --sd-editions-blue: #2F6AA6; /* [SHOT] Blau-Slider/Interaktion */
-  --sd-editions-sky:  #84A6CB; /* [SHOT] heller Blauton (Buch-Dummy) */
-  --sd-editions-gelb: #F2C200; /* [EURIA] Signalgelb (Flagge/CTA) */
+  /* ---- Sajon Editions — Petrol/Rot/Gold (R2 verifiziert) ---- */
+  --sd-editions-base: #0A1B2B; /* [SHOT R2] Dunkel-Petrol bg Insel */
+  --sd-editions-blue: #2F6AA6; /* [SHOT R1] Blau-Slider */
+  --sd-editions-sky:  #84A6CB; /* [SHOT R1] heller Blauton */
+  --sd-editions-red:  #8C2F20; /* [SHOT R2] Flaggen-Rot */
+  --sd-editions-gold: #97873A; /* [SHOT R2] Gold-Serifzeile */
+  /* --sd-editions-gelb #F2C200 [EURIA]: deprecated, im Sample nicht gefunden */
 
-  /* ---- Sajon Publishing — Gruen/Amber ---- */
-  --sd-pub-green:  #26965E;    /* [SHOT] Smaragd-Median (Euria: 158A5F) */
-  --sd-pub-darkbg: #15201A;    /* [SHOT] dunkles Gruenschwarz (Dark-Theme) */
-  --sd-pub-amber:  #E08A2E;    /* [EURIA] Amber-Button — noch verifizieren */
-  --sd-pub-cream:  #F6F2E8;    /* [SHOT] heller Grund Light-Theme */
+  /* ---- Sajon Shop / Publishing — Teal/Gruen/Amber ---- */
+  --sd-pub-green:  #26965E;    /* [SHOT R1] Smaragd Light */
+  --sd-pub-darkbg: #15201A;    /* [SHOT R1] dunkles Gruenschwarz */
+  --sd-pub-cream:  #F6F2E8;    /* [SHOT R1] heller Grund */
+  --sd-pub-amber:  #E08A2E;    /* [EURIA] Amber — Sample R2 zeigt #E5AE5E */
+  --sd-shop-teal:  #1DA483;    /* [SHOT R2] Teal-Linie + Badge */
+  --sd-badge-green:#259D61;    /* [SHOT R2] Badge Gruen */
+  --sd-badge-amber:#E5AE5E;    /* [SHOT R2] Amber-Badge (Median inkl. Blends) */
+  --sd-panel-sky:  #C7D8DF;    /* [SHOT R2] Hellblau-Panel */
+  --sd-gmbh-dark:  #13281B;    /* [SHOT R2] GmbH Dark-bg */
+  --sd-gmbh-green: #117851;    /* [SHOT R2] Gruen-Akzent lebendig */
 
-  /* ---- Burgund-Panel (Archiv-Subseite "lebende Substanz") ---- */
-  --sd-panel-burgund: #6A3E3D; /* [SHOT] tiefer Burgundton */
-  --sd-panel-cream:   #EFE6D4; /* [SHOT] heller Kontrast-Text */
+  /* ---- Burgund-Panel (Archiv-Subseite) ---- */
+  --sd-panel-burgund: #6A3E3D; /* [SHOT R1] */
+  --sd-panel-cream:   #EFE6D4; /* [SHOT R1] */
 
-  /* ---- Anthroposophia — PLATZHALTER ---- */
-  /* Erdige gebrochene Reihe laut Euria; noch kein Screenshot-Sample.
+  /* ---- Lichtfarbenkunst — kreative Kunst-Palette (FB-Collagen) ----
+     Erdige + juwelhafte Toene; fuer kreativ-kuenstlerisches Webdesign,
+     Kampagnen, Experimente. Quelle: FB-Collagen R2 (nur Extrakt, nicht im Repo). */
+  --sd-art-ochre:  #6E5837;    /* Ocker/Braun-Band */
+  --sd-art-rust:   #8D270E;    /* Rostrot */
+  --sd-art-green:  #379768;    /* Sattes Gruen */
+  --sd-art-jewel:  #370171;    /* Juwel-Violett */
+  --sd-art-night:  #010137;    /* Nachtblau */
+  --sd-art-steel:  #366C97;    /* Stahlblau */
+
+  /* ---- Anthroposophia — PLATZHALTER ----
      TODO: Farbstudie nachliefern, wenn Auftritt-Screens vorliegen. */
 
-  /* ---- Typo (v1, s. docs/entscheidungen.md) ---- */
+  /* ---- Typo ---- */
   --sd-font-serif: "Source Serif 4", Georgia, serif;
   --sd-font-sans:  system-ui, sans-serif;
   --sd-text-base:  1rem;

@@ -2,12 +2,13 @@
 
 Sparte Design der Sajon GmbH: Design Tokens (Farben, Typografie, Spacing), Templates und Example Sheets.
 **Rein digitaler Grafik-/Design-Hub** — keine Kontakt-, Orts- oder Namensdaten im Repo;
-Verknuepfung ans Oekosystem ausschliesslich per GitHub.
+Verknuepfung ans Oekosystem ausschliesslich per GitHub. Geteilte Referenzbilder
+liegen nicht im Repo — nur die extrahierten Tokens/Studien.
 
 ## Struktur
 
 - `tokens.css` — zentrale Design Tokens (Haus-Atlas). Quelle je Token markiert ([SHOT]/[EURIA]).
-- `docs/` — Planungsskizze, Farbstudie (Screenshot-Extraktion), Entscheidungen.
+- `docs/` — Planungsskizze, Farbstudien (R1/R2 Screenshot-Extraktion), Entscheidungen.
 - `components/` — CSS-Bausteine (buttons, cards, covers), token-basiert.
 - `fonts/` — Webfonts + Lizenz-Notizen.
 - `site/` — Web-Seite (bereinigte Euria-Phase-5-Basis).
@@ -24,6 +25,7 @@ Verknuepfung ans Oekosystem ausschliesslich per GitHub.
 
 ## Status
 
-2026-12-05 — v1-Grundlagen: tokens.css (Screenshot-verifiziert), docs/farbstudie,
-components/-Geruest, site/index.html (bereinigt). Offen: Oliv-Tag-Sample,
-Editions-Petrol/Gelb, Pub-Amber, Anthroposophia-Palette, restliche ~55 Screenshots.
+2026-12-05 — v1.1: +20 Screenshots ausgewertet. Editions-Petrol korrigiert (#0A1B2B),
+Euria-Gelb deprecated, Shop-Teal/Badges/GmbH-Dark verifiziert, Kunst-Palette
+--sd-art-* (Lichtfarbenkunst) hinzu. Formensprache R2 dokumentiert.
+Offen: Anthroposophia-Palette, restliche ~35 Screenshots, Live-CSS-Abgleich.
