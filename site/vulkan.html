@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sajon Design — Vulkan · Naturinformatik Feueratlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --net-bg:#F4F0E5; --net-ink:#16130D; --net-bordeaux:#8C382C; --net-mute:#7A7059;
+  --archiv-gold:#BEAA72;
+  --sans:system-ui,-apple-system,sans-serif;
+
+  /* --- Vulkan-Tokens: Basalt & Obsidian --- */
+  --vln-basalt-1:#3A3438; --vln-basalt-2:#2A272B; --vln-obsidian:#1B1A1C;
+  /* --- Glut (unter der Oberfläche) --- */
+  --vln-ember-1:#8C3A15; --vln-ember-2:#6B2E17; --vln-ember-3:#4A2418;
+  /* --- Lava (fließend) --- */
+  --vln-lava-1:#E8752A; --vln-lava-2:#E2542A; --vln-lava-3:#C4451A; --vln-lava-4:#A63612;
+  /* --- Magma-Gold & Schwefel (hellste Hitze) --- */
+  --vln-magma-1:#F5C453; --vln-magma-2:#F2A541;
+  --vln-sulfur-1:#E8D44F; --vln-sulfur-2:#D9B93E;
+  /* --- Rauch, Asche & Bims (Abkühlung) --- */
+  --vln-ash-1:#C9C2B8; --vln-ash-2:#9A938B; --vln-ash-3:#6E6A66;
+  --vln-pumice-1:#F2EAD9; --vln-pumice-2:#E8DFCF;
+  /* --- Mineral-Regenbogen (Kristalle als Blüten) --- */
+  --vln-min-cinnabar:#D24525; --vln-min-sulfur:#E8D44F; --vln-min-malachite:#3FA46A;
+  --vln-min-azurite:#2B5EA7;  --vln-min-amethyst:#7A4B9E; --vln-min-hematite:#5E4B4B; --vln-min-calcite:#EDE6DA;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);line-height:1.65;
+  /* Die beruhigende Steigerung: ruhiges Gestein -> Glut -> Lava -> Magma-Gold
+     -> Schwefel -> Abkühlung in Asche und Bims. Ein Strom, keine Schnitte. */
+  background:
+    linear-gradient(180deg,
+      var(--vln-basalt-2) 0%, var(--vln-obsidian) 6%,
+      var(--vln-ember-3) 12%, var(--vln-ember-2) 17%, var(--vln-ember-1) 22%,
+      var(--vln-lava-4) 28%, var(--vln-lava-3) 33%, var(--vln-lava-2) 38%, var(--vln-lava-1) 43%,
+      var(--vln-magma-2) 50%, var(--vln-magma-1) 55%,
+      var(--vln-sulfur-2) 60%, var(--vln-sulfur-1) 65%,
+      var(--vln-ash-3) 72%, var(--vln-ash-2) 78%, var(--vln-ash-1) 84%,
+      var(--vln-pumice-2) 91%, var(--vln-pumice-1) 100%);
+}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px;}
+
+/* Rauch-Atem über dem Strom: dunkel oben, hell werdend */
+.mist{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(60% 40% at 20% 12%, #00000035 0, transparent 70%),
+    radial-gradient(50% 35% at 80% 45%, #ffffff26 0, transparent 70%),
+    radial-gradient(55% 40% at 40% 85%, #ffffff30 0, transparent 70%);
+  animation:breathe 28s ease-in-out infinite alternate;
+}
+@keyframes breathe{
+  0%  {opacity:.55; transform:translateY(-8px);}
+  100%{opacity:1;  transform:translateY(8px);}
+}
+@media(prefers-reduced-motion:reduce){.mist{animation:none;}}
+
+nav{position:sticky;top:14px;z-index:50;max-width:1080px;margin:14px auto 0;padding:0 40px;}
+.navbar{display:flex;align-items:center;gap:8px;background:var(--net-ink);color:var(--net-bg);padding:10px 22px;border-radius:999px;font:600 13px var(--sans);box-shadow:0 8px 30px #16130d33;}
+.navbar .home{font-family:'Source Serif 4',serif;font-weight:600;font-size:15px;margin-right:auto;}
+.navitem{position:relative;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s;}
+.navitem:hover{background:#ffffff1f;}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:270px;background:#221b12;border-radius:24px;padding:10px;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .25s cubic-bezier(.2,.8,.3,1.2);box-shadow:0 16px 44px #16130d55;}
+.navitem:hover .dropdown{opacity:1;pointer-events:auto;transform:translateY(0);}
+.dropdown a{display:block;padding:9px 16px;border-radius:16px;font-size:12.5px;color:var(--net-bg);}
+.dropdown a:hover{background:#ffffff18;}
+.dd-head{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--archiv-gold);padding:8px 16px 4px;}
+
+/* ---- Papier-Lagen: Lesbarkeit zuerst, nie eckig ---- */
+.paper{
+  position:relative;z-index:1;
+  padding:64px 58px;margin:70px 0;
+  border-radius:60px 90px 55px 85px/80px 55px 85px 60px;
+  box-shadow:0 24px 60px #1b1a1c66;
+}
+.paper--snow{
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 78% 12%, #ffffff 0 2px, transparent 3px),
+    radial-gradient(circle at 60% 82%, #ffffff 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 65%, #ffffff 0 2px, transparent 3px),
+    linear-gradient(140deg,#FDFDFB,#F5F7F2 60%,#EDF2E8);
+}
+.paper--snow::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,#ffffffb8 46%,transparent 58%);
+  background-size:250% 100%;animation:glitter 14s ease-in-out infinite;
+}
+@keyframes glitter{0%,60%{background-position:120% 0}90%,100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){.paper--snow::after{animation:none;}}
+.paper--aged{
+  background:
+    radial-gradient(28% 22% at 82% 88%, #B99B6B22 0, transparent 70%),
+    radial-gradient(20% 16% at 8% 10%, #8A6F4830 0, transparent 70%),
+    radial-gradient(16% 14% at 90% 20%, #C7A87A26 0, transparent 70%),
+    linear-gradient(150deg,#EFE3C8,#E7D6B4 55%,#DCC79E);
+}
+
+.sec-label{font:11.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);margin-bottom:18px;}
+.paper--aged .sec-label{color:#7a5b2e;}
+h2.title{font-size:30px;font-weight:400;margin-bottom:16px;line-height:1.25;}
+h2.title em{font-weight:600;}
+.lede{font-size:17.5px;max-width:700px;color:#33301f;}
+.paper--aged .lede{color:#4d4028;}
+
+/* Specimen: Feldnotiz-Stil */
+.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;margin-top:36px;}
+.spec{display:flex;align-items:center;gap:18px;padding:16px 0;border-bottom:1px dashed #16130d2a;}
+.spec:last-child{border-bottom:none;}
+.dot{width:52px;height:52px;border-radius:50% 46% 52% 48%/48% 52% 46% 52%;flex:none;box-shadow:inset 0 -6px 12px #00000022, 0 4px 10px #00000026;}
+.spec b{font-size:16px;font-weight:600;display:block;}
+.spec .hex{font:12px var(--sans);color:#66604e;letter-spacing:.5px;}
+.spec .use{font-size:13px;font-style:italic;color:#5b5340;display:block;}
+
+/* Glut-Notiz: dunkle Lage mitten im Feuerabschnitt */
+.ember-note{background:var(--vln-ember-2);color:#F3D9B8;border-radius:50px 70px 48px 66px/64px 46px 62px 50px;
+  padding:40px 46px;max-width:760px;margin:44px 0 0;font-size:17px;box-shadow:0 18px 46px #6b2e1788;position:relative;z-index:1;}
+.ember-note b{color:#F5C453;font-weight:600;}
+
+/* Feuerstrom: fliessende Langprobe, etwas schneller als der Jungle-Fluss */
+.river{position:relative;z-index:1;height:110px;margin:30px 0 0;border-radius:999px;
+  background:linear-gradient(90deg,
+    var(--vln-basalt-2), var(--vln-ember-2), var(--vln-lava-3), var(--vln-lava-1),
+    var(--vln-magma-2), var(--vln-sulfur-1), var(--vln-ash-2), var(--vln-pumice-1));
+  background-size:300% 100%;animation:flow 45s linear infinite;box-shadow:inset 0 0 30px #ffffff30;}
+@keyframes flow{0%{background-position:0% 0}50%{background-position:100% 0}100%{background-position:0% 0}}
+@media(prefers-reduced-motion:reduce){.river{animation:none;}}
+.river-cap{font:11px var(--sans);letter-spacing:2px;text-transform:uppercase;color:#5b5340;margin-top:14px;text-align:center;}
+
+/* Mineral-Kristalle: Blüten des Vulkans */
+.blooms{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;justify-content:center;}
+.bloom{text-align:center;width:120px;}
+.bloom .petal{width:86px;height:86px;margin:0 auto 10px;border-radius:50% 50% 50% 6px;transform:rotate(45deg);
+  box-shadow:inset 0 -8px 16px #00000024, 0 6px 14px #00000030;transition:transform .4s;}
+.bloom:hover .petal{transform:rotate(225deg);}
+.bloom b{font-size:13.5px;font-weight:600;}
+.bloom span{font:10.5px var(--sans);color:#66604e;display:block;}
+
+.leaf-div{display:block;width:100%;height:64px;position:relative;z-index:1;}
+
+footer{padding:30px 0 60px;font:12px var(--sans);color:var(--net-ink);text-shadow:0 1px 4px #ffffffaa;position:relative;z-index:1;}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+@media(max-width:640px){.wrap{padding:0 20px;}nav{padding:0 20px;}.paper{padding:40px 26px;margin:44px 0;}}
+</style>
+</head>
+<body>
+<div class="mist"></div>
+
+<nav>
+  <div class="navbar">
+    <a class="home" href="index.html">Sajon·Design</a>
+    <div class="navitem">Expedition ▾
+      <div class="dropdown">
+        <div class="dd-head">Stationen</div>
+        <a href="#basalt">I · Basalt & Obsidian</a>
+        <a href="#glut">II · Glut</a>
+        <a href="#lava">III · Lava</a>
+        <a href="#magma">IV · Magma-Gold & Schwefel</a>
+        <a href="#asche">V · Rauch, Asche & Bims</a>
+        <a href="#mineralien">VI · Mineral-Regenbogen</a>
+      </div>
+    </div>
+    <div class="navitem"><a href="index.html">Startseite</a></div>
+    <div class="navitem"><a href="jungle.html">Jungle</a></div>
+    <div class="navitem"><a href="atelier.html">Atelier</a></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- ============ PROLOG auf Schneeweiss ============ -->
+  <section class="paper paper--snow" style="margin-top:80px">
+    <div class="sec-label">Sonderkategorie · Naturinformatik · Schwester des Jungles</div>
+    <h2 class="title">Vulkan — ein Feuer-<em>Expeditionsatlas</em>.</h2>
+    <p class="lede">Vom ruhigen, dunklen Gestein hinab in die Glut unter der Oberfläche, hinauf in die fliessende Lava und das helle Magma-Gold, vorbei an der Schwefelblüte in die Abkühlung — Rauch, Asche, Bims — bis sich am Ende die Kristalle als Mineral-Regenbogen offenbaren: die Blüten des Vulkans. Wie im Jungle schneidet keine Box den Strom ab; die Stationen liegen als Papier-Blätter auf dem Feuer, und die Steigerung bleibt beruhigend, weil jeder Text seine eigene Lage hat.</p>
+    <div class="river"></div>
+    <div class="river-cap">Der Feuerstrom · eine langsame Strömung · 45 Sekunden Atem</div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C180,60 320,4 520,32 C720,60 860,4 1080,32 C1240,52 1360,12 1440,32" fill="none" stroke="#ffffff66" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+
+  <!-- ============ I. Basalt & Obsidian ============ -->
+  <section class="paper paper--snow" id="basalt">
+    <div class="sec-label">Station I · Basalt & Obsidian</div>
+    <h2 class="title">Ruhiges Gestein — <em>die dunkle Schwester der Nacht.</em></h2>
+    <p class="lede">Vor jeder Eruption: abgekühlte Lava aus früheren Zeiten, dunkel und still. Diese Töne tragen dunkle Hero-Panels, Nacht-Modi und alles, was Gewicht braucht, ohne schwer zu wirken.</p>
+    <div class="specgrid">
+      <div class="spec"><div class="dot" style="background:var(--vln-basalt-1)"></div><div><b>Basalt</b><span class="hex">#3A3438 · --vln-basalt-1</span><span class="use">dunkle Section-Gründe</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-basalt-2)"></div><div><b>Basalt tief</b><span class="hex">#2A272B · --vln-basalt-2</span><span class="use">Footer, dunkle Navigation</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-obsidian)"></div><div><b>Obsidian</b><span class="hex">#1B1A1C · --vln-obsidian</span><span class="use">vulkanisches Glas, tiefster Grund</span></div></div>
+    </div>
+    <div class="ember-note" style="margin-top:44px;">
+      <b>Feldmessung.</b> Oberflächentemperatur hier: die der Nacht. Erst unter der Lage beginnt die Steigerung — sie bleibt lautlos, denn der Text steht nie auf dem Feuer, sondern immer auf Papier.
+    </div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C220,58 400,6 620,32 C840,58 1020,6 1240,32 C1330,42 1390,22 1440,32" fill="none" stroke="#F5C45355" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+
+  <!-- ============ II. Glut ============ -->
+  <section class="paper paper--aged" id="glut">
+    <div class="sec-label">Station II · Glut</div>
+    <h2 class="title">Unter der Oberfläche — <em>das langsame Brennen.</em></h2>
+    <p class="lede">Die Glut ist die geduldige Hitze: kein Flackern, nur ein tiefes, rostiges Leuchten. Diese Töne tragen Warnungen, wichtige Hinweise und jeden Zustand, der «bald» sagt.</p>
+    <div class="specgrid">
+      <div class="spec"><div class="dot" style="background:var(--vln-ember-3)"></div><div><b>Glut tief</b><span class="hex">#4A2418 · --vln-ember-3</span><span class="use">dunkle Warn-Panels</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-ember-2)"></div><div><b>Glutkern</b><span class="hex">#6B2E17 · --vln-ember-2</span><span class="use">Hinweis-States, Badges</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-ember-1)"></div><div><b>Glut hell</b><span class="hex">#8C3A15 · --vln-ember-1</span><span class="use">Hover, aktive Warnungen</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ III. Lava ============ -->
+  <section class="paper paper--snow" id="lava">
+    <div class="sec-label">Station III · Lava</div>
+    <h2 class="title">Der Fluss aus Feuer — <em>fließend und glänzend.</em></h2>
+    <p class="lede">An der Oberfläche wird die Glut zur Strömung: Lava ist der Feuerstrom selbst. Diese Töne sind die kampagnenstärksten des Vulkans — für Launch-Heroes und alles, was in Bewegung sein darf.</p>
+    <div class="specgrid">
+      <div class="spec"><div class="dot" style="background:var(--vln-lava-1)"></div><div><b>Lava frisch</b><span class="hex">#E8752A · --vln-lava-1</span><span class="use">primäre Feuer-CTAs</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-lava-2)"></div><div><b>Lava</b><span class="hex">#E2542A · --vln-lava-2</span><span class="use">Hero-Flächen, Strommitte</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-lava-3)"></div><div><b>Lava dicht</b><span class="hex">#C4451A · --vln-lava-3</span><span class="use">Starke Akzente</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-lava-4)"></div><div><b>Lavakruste</b><span class="hex">#A63612 · --vln-lava-4</span><span class="use">dunkler Rand des Stroms</span></div></div>
+    </div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C200,58 380,6 600,32 C820,58 1000,6 1220,32 C1320,42 1380,22 1440,32" fill="none" stroke="#ffffff66" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+
+  <!-- ============ IV. Magma-Gold & Schwefel ============ -->
+  <section class="paper paper--aged" id="magma">
+    <div class="sec-label">Station IV · Magma-Gold & Schwefel</div>
+    <h2 class="title">Die hellste Hitze — <em>Gold, das nie kalt wird.</em></h2>
+    <p class="lede">Am heissesten Punkt des Stroms wird das Rot zu Gold und Schwefelgelb: die Schwester des Editions-Goldes und des Jungle-Mattgelbs, aber hier heiss geboren. Diese Töne tragen Preise, Highlights und Foil-Finishs der Feuerseite.</p>
+    <div class="specgrid">
+      <div class="spec"><div class="dot" style="background:var(--vln-magma-1)"></div><div><b>Magma-Gold</b><span class="hex">#F5C453 · --vln-magma-1</span><span class="use">Foil-Finishs, Kronen-Highlights</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-magma-2)"></div><div><b>Magma-Amber</b><span class="hex">#F2A541 · --vln-magma-2</span><span class="use">Badges, Preis-Akzente</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-sulfur-1)"></div><div><b>Schwefelblüte</b><span class="hex">#E8D44F · --vln-sulfur-1</span><span class="use">Markierungen auf Papier</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-sulfur-2)"></div><div><b>Schwefel tief</b><span class="hex">#D9B93E · --vln-sulfur-2</span><span class="use">Akzent-Linien, Ruled-Lines</span></div></div>
+    </div>
+    <div class="ember-note">
+      <b>Feldmessung.</b> Hier liegt der höchste Punkt der Steigerung — und doch bleibt alles lesbar: selbst im hellsten Magma steht der Text auf seiner Papier-Lage, die Lava fliesst darunter weiter.
+    </div>
+  </section>
+
+  <!-- ============ V. Rauch, Asche & Bims ============ -->
+  <section class="paper paper--snow" id="asche">
+    <div class="sec-label">Station V · Rauch, Asche & Bims</div>
+    <h2 class="title">Die Abkühlung — <em>was das Feuer zurücklässt.</em></h2>
+    <p class="lede">Nach der Hitze bleibt das Leise: Rauchgrau wird zu Asche, Asche zu Bims und Tuff — das leichte, poröse Papier des Vulkans. Diese Töne tragen Hintergründe, Karten und alles, was Ruhe nach dem Höhepunkt gibt.</p>
+    <div class="specgrid">
+      <div class="spec"><div class="dot" style="background:var(--vln-ash-3)"></div><div><b>Rauchgrau</b><span class="hex">#6E6A66 · --vln-ash-3</span><span class="use">Mute-Texte, Linien dunkel</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-ash-2)"></div><div><b>Aschengrau</b><span class="hex">#9A938B · --vln-ash-2</span><span class="use">sekundäre Flächen</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-ash-1)"></div><div><b>Asche hell</b><span class="hex">#C9C2B8 · --vln-ash-1</span><span class="use">Karten-Grund, Borders</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-pumice-2)"></div><div><b>Bims</b><span class="hex">#E8DFCF · --vln-pumice-2</span><span class="use">Papier-Variante warm</span></div></div>
+      <div class="spec"><div class="dot" style="background:var(--vln-pumice-1)"></div><div><b>Tuff</b><span class="hex">#F2EAD9 · --vln-pumice-1</span><span class="use">hellste Lage, fast Papier</span></div></div>
+    </div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,60 420,4 640,32 C860,60 1040,4 1260,32 C1350,44 1400,20 1440,32" fill="none" stroke="#16130d44" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+
+  <!-- ============ VI. Mineral-Regenbogen ============ -->
+  <section class="paper paper--aged" id="mineralien">
+    <div class="sec-label">Station VI · Mineral-Regenbogen</div>
+    <h2 class="title">Die Kristalle — <em>die Blüten des Vulkans.</em></h2>
+    <p class="lede">Was der Jungle in Blüten zeigt, zeigt der Vulkan in Kristallen: der Regenbogen offenbart sich als Mineralogie — Zinnober, Schwefel, Malachit, Azurit, Amethyst, Hämatit, Kalzit. Jeder Kristall trägt seinen Namen und seinen Token.</p>
+    <div class="blooms">
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-cinnabar)"></div><b>Zinnober</b><span>#D24525 · min-cinnabar</span></div>
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-sulfur)"></div><b>Schwefel</b><span>#E8D44F · min-sulfur</span></div>
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-malachite)"></div><b>Malachit</b><span>#3FA46A · min-malachite</span></div>
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-azurite)"></div><b>Azurit</b><span>#2B5EA7 · min-azurite</span></div>
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-amethyst)"></div><b>Amethyst</b><span>#7A4B9E · min-amethyst</span></div>
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-hematite)"></div><b>Hämatit</b><span>#5E4B4B · min-hematite</span></div>
+      <div class="bloom"><div class="petal" style="background:var(--vln-min-calcite)"></div><b>Kalzit</b><span>#EDE6DA · min-calcite</span></div>
+    </div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,60 420,4 640,32 C860,60 1040,4 1260,32 C1350,44 1400,20 1440,32" fill="none" stroke="#ffffff66" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+
+  <section class="paper paper--snow" style="text-align:center;margin-bottom:90px;">
+    <div class="sec-label">Epilog</div>
+    <h2 class="title" style="font-size:24px">Das Feuer schläft nie — es <em>sammelt Mineralien.</em></h2>
+    <p class="lede" style="margin:0 auto 26px;">Vulkan und Jungle sind Schwestern: gleiche Papier-Lagen, gleiche Specimen-Form, gleiche Strom-Mechanik — zwei Naturinformatik-Paletten, die sich ergänzen. Beide wachsen mit jeder neuen Screenshot-Runde.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="jungle.html" style="display:inline-block;padding:11px 24px;border-radius:999px;font:600 13px/1 var(--sans);background:var(--net-ink);color:var(--net-bg);">Zum Jungle</a>
+      <a href="index.html" style="display:inline-block;padding:11px 24px;border-radius:999px;font:600 13px/1 var(--sans);border:1px solid var(--net-ink);">Startseite</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap"><span>Sajon Design · Vulkan · Naturinformatik</span><span>v1.5 · MMXXVI</span></div>
+</footer>
+</body>
+</html>
