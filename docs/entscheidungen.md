@@ -29,3 +29,10 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   Kunst-Palette --sd-art-* aus den FB-Collagen (Lichtfarbenkunst).
 - Formensprache R2 in docs/farbstudie-runde2.md (Linien-Icons, Kasten, Badges,
   Dark-Heroes) — Vorlage fuer components/icons.css und Karten-Varianten.
+
+## 2026-12-05 — tokens.css v1.2 (Runde 3)
+- BibLioSum-Kategorie-Farbkodierung als --sd-biblio-* (violet/blue/red/olive/green) —
+  thematische Farbcodierung, Schwester des Archiv-Tag-Systems.
+- Kunst-Palette erweitert (sunset/gelb/ember/rose/plum).
+- SAJΩN-Wortmarke als Logo-Template dokumentiert (docs/farbstudie-runde3.md):
+  Omega-N-Signet, monochrom. Vorlage fuer templates/logo/.

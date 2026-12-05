@@ -8,7 +8,7 @@ liegen nicht im Repo — nur die extrahierten Tokens/Studien.
 ## Struktur
 
 - `tokens.css` — zentrale Design Tokens (Haus-Atlas). Quelle je Token markiert ([SHOT]/[EURIA]).
-- `docs/` — Planungsskizze, Farbstudien (R1/R2 Screenshot-Extraktion), Entscheidungen.
+- `docs/` — Planungsskizze, Farbstudien (R1/R2/R3), Entscheidungen.
 - `components/` — CSS-Bausteine (buttons, cards, covers), token-basiert.
 - `fonts/` — Webfonts + Lizenz-Notizen.
 - `site/` — Web-Seite (bereinigte Euria-Phase-5-Basis).
@@ -25,7 +25,6 @@ liegen nicht im Repo — nur die extrahierten Tokens/Studien.
 
 ## Status
 
-2026-12-05 — v1.1: +20 Screenshots ausgewertet. Editions-Petrol korrigiert (#0A1B2B),
-Euria-Gelb deprecated, Shop-Teal/Badges/GmbH-Dark verifiziert, Kunst-Palette
---sd-art-* (Lichtfarbenkunst) hinzu. Formensprache R2 dokumentiert.
-Offen: Anthroposophia-Palette, restliche ~35 Screenshots, Live-CSS-Abgleich.
+2026-12-05 — v1.2: +20 Screenshots (R3). BibLioSum-Kategorie-Kodierung (--sd-biblio-*),
+Kunst-Palette erweitert (sunset/ember/rose/plum), SAJΩN-Wortmarke als Logo-Template
+dokumentiert. Offen: Anthroposophia-Palette, restliche ~15 Screenshots, Live-CSS-Abgleich.
