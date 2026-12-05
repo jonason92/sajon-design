@@ -36,3 +36,16 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
 - Kunst-Palette erweitert (sunset/gelb/ember/rose/plum).
 - SAJΩN-Wortmarke als Logo-Template dokumentiert (docs/farbstudie-runde3.md):
   Omega-N-Signet, monochrom. Vorlage fuer templates/logo/.
+
+## 2026-12-05 — v1.3 Rundungen & Metall-Glanz (Nutzeranweisung)
+- Keine 90°-Ecken mehr: organische border-radius-Formen (.oval/.blob/.shield),
+  SVG-Wellen-Trenner, asymmetrische Eckradien als Trennform-Signatur (Infoboxen
+  0/44/44/44 bzw. 44/44/0/44, Cover 18/40/18/40). Buttons bleiben pill-rund (999px).
+- Metall-Gradient-Tokens: --gold-lin, --copper-lin, --diamond-lin, --rare-lin
+  mit Sheen-Layer (keyframes sheen), respektiert prefers-reduced-motion.
+- Microelectronic-Atmosphere: circuit-Pattern-Panel (BibLioSum) mit rounded nodes
+  und Connector-Traces — rein CSS, keine Library.
+- Neue Unterseite site/atelier.html als Demo-Raum: Logo-Templates (SAJΩN Positiv/
+  Negativ/Gold-Foil), Scroll-over Referenz-Popups (reiner CSS-Hover), Infoboxen,
+  Cover-Raster, Shiny-Templates (Juwel Flow, Ember Conic, Ethics Silk, Moss Orb),
+  Buttons & Badges aller Sparten.
