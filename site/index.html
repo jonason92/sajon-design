@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sajon Design — Eine Sparte der Sajon GmbH</title>
+<meta name="description" content="Sajon Design: Logos, Bildgenerierung, digitales Markendesign, Website-Elemente, Ebook-Titelblaetter und Schriftgestaltung im Sajon-Oekosystem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Liberation+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sajon-net-ink:#16130D;
+    --sajon-net-paper:#F4F0E5;
+    --sajon-net-bordeaux:#8C382C;
+    --sajon-ethics-bg:#1A1428;
+    --sajon-ethics-core:#7C5CFF;
+    --sajon-ethics-dim:#5A4699;
+    --sajon-editions-base:#0D2B3E;
+    --sajon-editions-blue:#2F6AA6;
+    --sajon-editions-gelb:#F2C200;
+    --sajon-pub-green:#26965E;
+    --sajon-pub-amber:#E08A2E;
+    --sajon-archiv-bg:#E7DACA;
+    --sajon-archiv-gold:#BEAA72;
+    --sajon-archiv-ink:#201A12;
+    --sd-panel-burgund:#6A3E3D;
+    --sd-panel-cream:#EFE6D4;
+    --sd-net-mute:#7A7059;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Source Serif 4',Georgia,serif;color:var(--sajon-net-ink);background:var(--sajon-net-paper);line-height:1.6;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 40px;}
+  a{color:inherit;text-decoration:none;}
+
+  /* Masthead */
+  .masthead{padding:60px 0 30px;border-bottom:3px double var(--sajon-net-ink);}
+  .mh-top{display:flex;justify-content:space-between;font-family:'Liberation Sans',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sd-net-mute);margin-bottom:28px;}
+  .rule{border:none;border-top:1px solid var(--sajon-net-ink);margin:12px 0;}
+  .wordmark{font-size:clamp(48px,8vw,88px);font-weight:400;line-height:1;letter-spacing:-.01em;}
+  .wordmark em{font-style:italic;font-weight:600;}
+  .mh-sub{margin-top:20px;font-family:'Liberation Sans',sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--sajon-net-bordeaux);}
+
+  /* Intro */
+  .intro{padding:56px 0;border-bottom:1px solid #00000022;}
+  .intro h2{font-size:30px;font-weight:600;max-width:720px;margin-bottom:18px;}
+  .intro p{max-width:720px;font-size:17px;}
+  .intro .small{font-family:'Liberation Sans',sans-serif;font-size:13px;color:var(--sd-net-mute);margin-top:22px;}
+
+  /* Sections */
+  section{padding:56px 0;border-bottom:1px solid #00000022;}
+  .sec-label{font-family:'Liberation Sans',sans-serif;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--sajon-net-bordeaux);margin-bottom:26px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+  .card{border:1px solid #00000026;padding:26px;background:var(--sajon-net-paper);}
+  .card h3{font-size:20px;margin-bottom:12px;}
+  .card p{font-size:15px;color:#4a4335;}
+  .tag{display:inline-block;margin-top:16px;font-family:'Liberation Sans',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border:1px solid var(--sajon-net-bordeaux);color:var(--sajon-net-bordeaux);}
+
+  /* Atlas */
+  .swatch{height:120px;display:flex;align-items:flex-end;padding:14px;color:#fff;font-family:'Liberation Sans',sans-serif;font-size:12px;letter-spacing:1px;}
+  .swatch small{display:block;font-size:11px;opacity:.8;}
+  .sw-ethics{background:var(--sajon-ethics-bg);}
+  .sw-ethics b{color:var(--sajon-ethics-core);}
+  .sw-editions{background:var(--sajon-editions-base);}
+  .sw-editions b{color:var(--sajon-editions-gelb);}
+  .sw-pub{background:var(--sajon-pub-green);}
+  .sw-pub b{color:#fff;}
+  .sw-archiv{background:var(--sajon-archiv-bg);color:var(--sajon-archiv-ink);}
+  .sw-archiv b{color:var(--sajon-archiv-gold);}
+  .sw-net{background:var(--sajon-net-ink);}
+  .sw-net b{color:var(--sajon-net-paper);}
+  .sw-burgund{background:var(--sd-panel-burgund);}
+  .sw-burgund b{color:var(--sd-panel-cream);}
+
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
+  .chip{font-family:'Liberation Sans',sans-serif;font-size:12px;padding:6px 14px;border:1px solid #00000033;}
+
+  .final{padding:64px 0;}
+  .final h2{font-size:26px;margin-bottom:14px;}
+  .btn{display:inline-block;margin-top:20px;padding:12px 26px;background:var(--sajon-net-ink);color:var(--sajon-net-paper);font-family:'Liberation Sans',sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;}
+  footer{padding:26px 0;font-family:'Liberation Sans',sans-serif;font-size:12px;color:var(--sd-net-mute);border-top:1px solid #00000022;}
+  @media(max-width:640px){.wrap{padding:0 22px;}.mh-top{flex-direction:column;gap:6px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="mh-top"><span>Sajon GmbH · digital</span><span>Design-Sparte</span><span>MMXXVI</span></div>
+    <hr class="rule">
+    <h1 class="wordmark">Sajon<em>·Design</em></h1>
+    <div class="mh-sub">Logos · Bildgenerierung · Markendesign · Web-Elemente · Ebook-Cover · Schriftgestaltung · Grafikdesign</div>
+  </header>
+
+  <div class="intro">
+    <h2>Der grafische Hub des Sajon-Oekosystems.</h2>
+    <p>Sajon Design ist die Design-Sparte der Sajon GmbH — ein rein digitaler Node, der saemtliche visuellen Workflows bedient: Farbstudien und Paletten, Buttons und Bausteine, Cover und Titelblaetter, Fonts und Schriftsatz, Logos und Ueberschriften, kreativ-kiinstlerisches Webdesign, Printvorlagen und eine Lernwerkstatt fuer moderne aesthetische Workflow-Planung.</p>
+    <p class="small">Verknuepft mit dem Oekosystem ausschliesslich ueber GitHub — keine Kontaktkanale, keine Ortsangaben. Alles ist Code, Token, Template.</p>
+  </div>
+
+  <section id="felder">
+    <div class="sec-label">§ 1 — Leistungsfelder</div>
+    <div class="grid">
+      <div class="card"><h3>Logo & Marke</h3><p>Wortmarken, Signets, Icon-Sets und digitale Markenfuehrung fuer die Sajon-Sparten.</p><span class="tag">Identity</span></div>
+      <div class="card"><h3>Cover & Titelblatt</h3><p>Ebook-Cover im einheitlichen Raster — Signet, Titel, Verlagszeile — je Band in seiner Palette.</p><span class="tag">Print & EPUB</span></div>
+      <div class="card"><h3>Fonts & Schriftsatz</h3><p>Hausschrift-Entwicklung, News-Roman-Richtung, Schriftbloecke und Typo-Skalen.</p><span class="tag">Typography</span></div>
+      <div class="card"><h3>Web-Bausteine</h3><p>Buttons, Karten, Cover-Raster, Badges und Formulare als token-basierte CSS-Klassen.</p><span class="tag">Components</span></div>
+      <div class="card"><h3>Bildgenerierung</h3><p>Kreative Bildarbeit und Kampagnen-Motive, abgestimmt auf die Haus-Paletten.</p><span class="tag">Imagery</span></div>
+      <div class="card"><h3>Lernwerkstatt</h3><p>Dokumentierte Farbstudien und Workflow-Ausgestaltung als lebendige Referenz.</p><span class="tag">Workshop</span></div>
+    </div>
+  </section>
+
+  <section id="atlas">
+    <div class="sec-label">§ 2 — Haus-Atlas · die Sparten-Paletten</div>
+    <div class="grid">
+      <div class="swatch sw-ethics"><div><b>Ethics Framework</b><small>Nacht-Violett · #1A1428 / #7C5CFF</small></div></div>
+      <div class="swatch sw-editions"><div><b>Sajon Editions</b><small>Petrol/Gelb · #0D2B3E / #F2C200</small></div></div>
+      <div class="swatch sw-pub"><div><b>Sajon Publishing</b><small>Smaragd · #26965E</small></div></div>
+      <div class="swatch sw-archiv"><div><b>Lebendiges Archiv</b><small>Creme/Gold · #E7DACA / #BEAA72</small></div></div>
+      <div class="swatch sw-net"><div><b>Sajon Net</b><small>Tusche/Papier · #16130D / #F4F0E5</small></div></div>
+      <div class="swatch sw-burgund"><div><b>Burgund-Panel</b><small>Archiv-Sub · #6A3E3D</small></div></div>
+    </div>
+    <div class="chips">
+      <span class="chip"><b style="color:var(--sajon-ethics-core)">·</b> archiv.sajon.shop</span>
+      <span class="chip"><b style="color:var(--sajon-editions-base)">·</b> editions.sajon</span>
+      <span class="chip"><b style="color:var(--sajon-pub-green)">·</b> Sajon Publishing</span>
+      <span class="chip"><b style="color:var(--sajon-net-ink)">·</b> sajon.net</span>
+      <span class="chip"><b style="color:var(--sajon-editions-blue)">·</b> jonason.ch</span>
+    </div>
+  </section>
+
+  <div class="final" id="kontakt"><div class="wrap">
+    <h2>Workflow-Anbindung</h2>
+    <p>Design-Aufgaben laufen ueber das GitHub-Repo: Tokens, Templates, Komponenten und Belegstuecke werden dort versioniert und mit den Sajon-Sparten geteilt.</p>
+    <a class="btn" href="https://github.com/jonason92/sajon-design">Projekt auf GitHub</a>
+  </div></div>
+</div>
+<footer><div class="wrap">Sajon Design · eine Sparte der Sajon GmbH · digitaler Hub · MMXXVI</div></footer>
+</body>
+</html>

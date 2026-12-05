@@ -1,0 +1,6 @@
+/* components/cards.css — v0 Geruest: Teaser-Karten pro Sparte */
+.card { background:var(--sd-net-bg); border:1px solid #00000018;
+        padding:24px; font-family:var(--sd-font-serif); }
+.card--ethics  { background:var(--sd-ethics-bg); color:#EFEAFB; }
+.card--burgund { background:var(--sd-panel-burgund); color:var(--sd-panel-cream); }
+/* TODO v1: 6 Sparten-Module wie Euria C2, Cover-Raster-Anbindung */

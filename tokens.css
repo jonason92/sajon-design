@@ -1,20 +1,62 @@
-/* Sajon Design Tokens — v0 DRAFT
-   Entscheidungen pro Token werden im README/docs begruendet.
-   Alte Versionen -> altversionen/ (nie loeschen). */
+/* ============================================================
+   Sajon Design Tokens — v1 (Haus-Atlas)
+   Stand 2026-12-05
+   Quellen: 20 Screenshots der Sajon-Auftritte (sajon.ch,
+   archiv.sajon.shop, editions.sajon, jonason92.github.io,
+   Sajon Publishing, Ethics Framework, Die Bruecke) +
+   Euria-Chat-Extrakt (nur als Referenz, s. docs/farbstudie).
+   Werte mit [EURIA] sind aus dem Chat uebernommen und noch
+   NICHT verifiziert; Werte mit [SHOT] sind Screenshot-
+   Samples (Median, JPEG-Naeherung, Toleranz ~+-8).
+   ============================================================ */
 
 :root {
-  /* Farbpalette — v0: Platzhalter, aus Euria-Example-Sheets zu extrahieren + pruefen */
-  --sd-color-primary:   #000000;  /* TODO: primary aus Example Sheets */
-  --sd-color-secondary: #000000;  /* TODO */
-  --sd-color-accent:    #000000;  /* TODO */
-  --sd-color-bg:        #ffffff;  /* TODO */
-  --sd-color-text:      #1a1a1a;  /* TODO */
 
-  /* Typo-Skala — v0 Draft */
-  --sd-font-body:  system-ui, sans-serif;  /* TODO: finaler Font-Stack */
+  /* ---- Sajon Net / GmbH (sajon.ch) — Tusche auf Papier ---- */
+  --sd-net-bg:      #F4F0E5;   /* [SHOT] warmes Papierweiss */
+  --sd-net-ink:     #16130D;   /* [SHOT] Tusche */
+  --sd-net-bordeaux:#8C382C;   /* [SHOT] Weinrot-Akzent (Ueberschriften/Links) */
+  --sd-net-mute:    #7A7059;   /* [SHOT] Sekundaer-Grauwarm */
+
+  /* ---- Lebendiges Archiv (archiv.sajon.shop) — Creme/Gold ---- */
+  --sd-archiv-bg:   #E7DACA;   /* [SHOT] Creme-Grund */
+  --sd-archiv-gold: #BEAA72;   /* [SHOT] Gold-Zeile (EXPANSIONS-ANSTOESSE) */
+  --sd-archiv-olive:#8A8F5A;   /* [SHOT] grober Sample — noch feinjustieren */
+  --sd-archiv-btn:  #0C4116;   /* [SHOT] Dunkelgruen-Button */
+  --sd-archiv-ink:  #201A12;   /* [SHOT] Fliesstext */
+
+  /* ---- Ethics Framework — Nacht-Violett ---- */
+  --sd-ethics-bg:   #1A1428;   /* [SHOT] Dunkelgrund (Median; Band 16112E-21192E) */
+  --sd-ethics-deep: #2A2050;   /* [EURIA] vertiefter Panel-Ton */
+  --sd-ethics-core: #7C5CFF;   /* [EURIA] leuchtender Kern — primarer Akzent */
+  --sd-ethics-dim:  #5A4699;   /* [SHOT] gedaempftes Violett (UI-Linie/Labels) */
+
+  /* ---- Sajon Editions — Petrol/Gelb/Blau ---- */
+  --sd-editions-base: #0D2B3E; /* [EURIA] Petrol/Tiefblau — noch verifizieren */
+  --sd-editions-blue: #2F6AA6; /* [SHOT] Blau-Slider/Interaktion */
+  --sd-editions-sky:  #84A6CB; /* [SHOT] heller Blauton (Buch-Dummy) */
+  --sd-editions-gelb: #F2C200; /* [EURIA] Signalgelb (Flagge/CTA) */
+
+  /* ---- Sajon Publishing — Gruen/Amber ---- */
+  --sd-pub-green:  #26965E;    /* [SHOT] Smaragd-Median (Euria: 158A5F) */
+  --sd-pub-darkbg: #15201A;    /* [SHOT] dunkles Gruenschwarz (Dark-Theme) */
+  --sd-pub-amber:  #E08A2E;    /* [EURIA] Amber-Button — noch verifizieren */
+  --sd-pub-cream:  #F6F2E8;    /* [SHOT] heller Grund Light-Theme */
+
+  /* ---- Burgund-Panel (Archiv-Subseite "lebende Substanz") ---- */
+  --sd-panel-burgund: #6A3E3D; /* [SHOT] tiefer Burgundton */
+  --sd-panel-cream:   #EFE6D4; /* [SHOT] heller Kontrast-Text */
+
+  /* ---- Anthroposophia — PLATZHALTER ---- */
+  /* Erdige gebrochene Reihe laut Euria; noch kein Screenshot-Sample.
+     TODO: Farbstudie nachliefern, wenn Auftritt-Screens vorliegen. */
+
+  /* ---- Typo (v1, s. docs/entscheidungen.md) ---- */
+  --sd-font-serif: "Source Serif 4", Georgia, serif;
+  --sd-font-sans:  system-ui, sans-serif;
   --sd-text-base:  1rem;
-  --sd-text-scale: 1.25;                     /* modular scale */
+  --sd-text-scale: 1.25;
 
-  /* Spacing — v0 Draft */
+  /* ---- Spacing ---- */
   --sd-space-unit: 0.5rem;
 }

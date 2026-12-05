@@ -1,0 +1,9 @@
+/* components/covers.css — v0 Geruest: Ebook-Cover-Raster
+   Einheitlich: Signet / Titel / Verlagszeile. */
+.cover { aspect-ratio:3/4; background:var(--sd-archiv-bg);
+         font-family:var(--sd-font-serif); display:flex;
+         flex-direction:column; justify-content:space-between; padding:8%; }
+.cover__signet { width:20%; }
+.cover__title  { font-size:1.6rem; }
+.cover__line   { font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+/* TODO v1: 4 Beleg-Cover im Editionsstil (Portfolio Phase 4) */

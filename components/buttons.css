@@ -1,0 +1,11 @@
+/* components/buttons.css — v0 Geruest
+   Token-basiert. Varianten: rund (Web) / kantig (Editions-Print). */
+.btn { display:inline-block; padding:10px 22px; border-radius:40px;
+       font:600 14px/1 var(--sd-font-sans); border:1px solid transparent; }
+.btn--primary { background:var(--sd-net-ink); color:var(--sd-net-bg); }
+.btn--ghost   { background:transparent; border-color:currentColor; }
+.btn--ethics  { background:var(--sd-ethics-core); color:#fff; }
+.btn--editions{ background:var(--sd-editions-gelb); color:var(--sd-editions-base); }
+.btn--pub     { background:var(--sd-pub-green); color:#fff; }
+.btn--archiv  { background:var(--sd-archiv-btn); color:var(--sd-archiv-bg); }
+/* TODO v1: hover/focus states, kantige Print-Variante (.btn--kantig) */
