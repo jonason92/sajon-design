@@ -1,1 +1,230 @@
-<placeholder-atelier>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sajon Design — Atelier · Demo-Raum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --net-bg:#F4F0E5; --net-ink:#16130D; --net-bordeaux:#8C382C; --net-mute:#7A7059;
+  --archiv-bg:#E7DACA; --archiv-gold:#BEAA72; --archiv-btn:#0C4116;
+  --ethics-bg:#1A1428; --ethics-core:#7C5CFF;
+  --ed-base:#0A1B2B; --ed-gold:#97873A; --ed-blue:#4E7486;
+  --pub-green:#26965E; --panel-burgund:#6A3E3D; --panel-cream:#EFE6D4;
+  --badge-green:#259D61; --badge-amber:#E5AE5E; --panel-sky:#C7D8DF;
+  --gold-lin:linear-gradient(120deg,#8a6b1f,#d9b45c 30%,#f7e7a4 48%,#c89a3e 62%,#7c5d16 82%,#e8c876);
+  --copper-lin:linear-gradient(120deg,#5e2f16,#b0703f 28%,#e8b183 48%,#96552c 66%,#4a2210 86%,#d9975e);
+  --diamond-lin:linear-gradient(120deg,#6b7f8f,#dfeef7 30%,#ffffff 46%,#a9c4d6 62%,#4d6272 84%,#e2f1fb);
+  --rare-lin:linear-gradient(120deg,#370171,#7C5CFF 35%,#b9a7ff 50%,#379768 68%,#010137);
+  --sans:system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);background:var(--net-bg);line-height:1.62;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+.blob{border-radius:48% 52% 55% 45%/52% 46% 54% 48%;}
+.oval{border-radius:60px 40px 60px 40px/50px 60px 40px 60px;}
+.shield{border-radius:30px 30px 60px 60px/24px 24px 44px 44px;}
+
+nav{position:sticky;top:14px;z-index:50;max-width:1120px;margin:14px auto 0;padding:0 40px;}
+.navbar{display:flex;align-items:center;gap:8px;background:var(--net-ink);color:var(--net-bg);padding:10px 22px;border-radius:999px;font:600 13px var(--sans);box-shadow:0 8px 30px #16130d33;}
+.navbar .home{font-family:'Source Serif 4',serif;font-weight:600;font-size:15px;margin-right:auto;}
+.navitem{position:relative;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s;}
+.navitem:hover{background:#ffffff1f;}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:230px;background:#221b12;border-radius:24px;padding:10px;opacity:0;pointer-events:none;transform:translateY(8px);transition:all .25s cubic-bezier(.2,.8,.3,1.2);box-shadow:0 16px 44px #16130d55;}
+.navitem:hover .dropdown{opacity:1;pointer-events:auto;transform:translateY(0);}
+.dropdown a{display:block;padding:9px 16px;border-radius:16px;font-size:12.5px;color:var(--net-bg);}
+.dropdown a:hover{background:#ffffff18;}
+.dd-head{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--archiv-gold);padding:8px 16px 4px;}
+
+section{padding:54px 0;border-bottom:1px solid #16130d18;}
+.sec-label{font:11.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);margin-bottom:28px;}
+.note{font-size:14px;color:#4a4335;margin-top:20px;max-width:760px;}
+h2.title{font-size:26px;margin-bottom:14px;}
+
+/* ---- Logo-Templates ---- */
+.logogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;}
+.logocard{padding:34px;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.lg-light{background:#fff;}
+.lg-dark{background:var(--net-ink);color:var(--net-bg);}
+.lg-foil{background:var(--gold-lin);}
+.lg-foil .wm{color:#3a2a08;}
+.wm{font-size:38px;letter-spacing:.08em;font-weight:400;}
+.wm small{font-size:15px;letter-spacing:.22em;font-weight:400;}
+.signet{width:110px;height:110px;}
+.sub{font:10px var(--sans);letter-spacing:2px;text-transform:uppercase;opacity:.7;}
+
+/* ---- Referenz-Popups (scroll-over) ---- */
+.refdemo{max-width:760px;font-size:17px;}
+.ref{position:relative;color:var(--ed-blue);border-bottom:1px dotted var(--ed-blue);cursor:help;}
+.popup{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:260px;max-width:320px;
+  background:var(--net-ink);color:var(--net-bg);border-radius:22px;padding:16px 20px;font-size:13.5px;line-height:1.55;
+  opacity:0;pointer-events:none;transition:all .25s;box-shadow:0 14px 40px #16130d55;z-index:20;}
+.popup::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--net-ink);}
+.popup b{color:var(--archiv-gold);}
+.ref:hover .popup{opacity:1;pointer-events:auto;transform:translate(-50%,0);}
+
+/* ---- Infoboxen ---- */
+.infobox{background:var(--panel-sky);border-radius:0 44px 44px 44px;padding:28px;max-width:680px;font-size:15.5px;}
+.infobox2{background:var(--panel-burgund);color:var(--panel-cream);border-radius:44px 44px 0 44px;padding:30px;max-width:680px;margin-top:20px;}
+.infobox2 h4{font-size:21px;margin-bottom:8px;}
+.chiprow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+.chipbtn{border:1px solid var(--panel-cream);color:var(--panel-cream);padding:7px 16px;border-radius:999px;font:600 12px var(--sans);}
+
+/* ---- Cover-Raster ---- */
+.covers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;}
+.cover{aspect-ratio:3/4.2;border-radius:18px 40px 18px 40px;padding:10%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 30px #16130d33;position:relative;overflow:hidden;}
+.cover .sig{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 14px serif;}
+.cover h5{font-size:15.5px;line-height:1.35;}
+.cover .line{font:9px var(--sans);letter-spacing:2px;text-transform:uppercase;opacity:.8;}
+.c1{background:var(--archiv-bg);color:var(--net-ink);}
+.c2{background:var(--ed-base);color:#EFE6D4;}
+.c3{background:var(--gold-lin);color:#3a2a08;}
+.c4{background:var(--panel-burgund);color:var(--panel-cream);}
+
+/* ---- Shiny Template Möglichkeiten ---- */
+.shinygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;}
+.shiny{min-height:150px;padding:16px;display:flex;align-items:flex-end;color:#fff;font:600 13px var(--sans);position:relative;overflow:hidden;}
+.shiny::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff60 42%,transparent 55%);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite;}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.s-a{background:linear-gradient(135deg,#370171,#7C5CFF,#010137);}
+.s-b{background:conic-gradient(from 200deg,#8D270E,#E9B758,#752A24,#8D270E);}
+.s-c{background:linear-gradient(115deg,#1A1428 0%,#5A4699 55%,#7C5CFF 100%);}
+.s-d{background:radial-gradient(circle at 30% 30%,#379768,#0C4116 70%);}
+
+/* ---- Buttons & Badges ---- */
+.demo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+.btn{display:inline-block;padding:11px 24px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.5px;border:1px solid transparent;transition:transform .15s, box-shadow .15s;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #16130d2e;}
+.btn--primary{background:var(--net-ink);color:var(--net-bg);}
+.btn--ghost{background:transparent;border-color:var(--net-ink);}
+.btn--ethics{background:var(--ethics-core);color:#fff;}
+.btn--editions{background:var(--ed-base);color:var(--ed-gold);}
+.btn--pub{background:var(--pub-green);color:#fff;}
+.btn--archiv{background:var(--archiv-btn);color:var(--archiv-bg);}
+.btn--gold{background:var(--gold-lin);color:#3a2a08;}
+.badge{display:inline-block;padding:6px 16px;border-radius:999px;font:700 11px/1 var(--sans);letter-spacing:1.5px;text-transform:uppercase;}
+.badge--green{background:var(--badge-green);color:#fff;}
+.badge--amber{background:var(--badge-amber);color:#3d2a10;}
+
+footer{padding:30px 0 40px;font:12px var(--sans);color:var(--net-mute);}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+@media(max-width:640px){.wrap{padding:0 20px;}nav{padding:0 20px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navbar">
+    <a class="home" href="index.html">Sajon·Design</a>
+    <div class="navitem">Baukasten ▾
+      <div class="dropdown">
+        <div class="dd-head">Demos</div>
+        <a href="#logo">Logo & Signet</a>
+        <a href="#popups">Referenz-Popups</a>
+        <a href="#infobox">Infoboxen</a>
+        <a href="#covers">Cover-Raster</a>
+        <a href="#shiny">Shiny Templates</a>
+      </div>
+    </div>
+    <div class="navitem"><a href="index.html">Startseite</a></div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section id="logo" style="padding-top:70px">
+    <div class="sec-label">A — Logo-Templates & Signet · SAJΩN</div>
+    <h2 class="title">Die Wortmarke mit Omega-N — Positiv, Negativ, Gold Foil.</h2>
+    <div class="logogrid">
+      <div class="logocard oval lg-light">
+        <div class="wm">SAJΩN <small>GmbH</small></div>
+        <svg class="signet" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#16130D" stroke-width="2"/><text x="50" y="62" font-size="34" text-anchor="middle" font-family="serif" fill="#16130D">Ω</text></svg>
+        <div class="sub">Positiv · Tusche auf Weiss</div>
+      </div>
+      <div class="logocard oval lg-dark">
+        <div class="wm">SAJΩN <small>GmbH</small></div>
+        <svg class="signet" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#F4F0E5" stroke-width="2"/><text x="50" y="62" font-size="34" text-anchor="middle" font-family="serif" fill="#F4F0E5">Ω</text></svg>
+        <div class="sub">Negativ · Papier auf Tusche</div>
+      </div>
+      <div class="logocard oval lg-foil">
+        <div class="wm">SAJΩN <small>GmbH</small></div>
+        <svg class="signet" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#3a2a08" stroke-width="2"/><text x="50" y="62" font-size="34" text-anchor="middle" font-family="serif" fill="#3a2a08">Ω</text></svg>
+        <div class="sub" style="color:#3a2a08">Gold Foil · Prägung</div>
+      </div>
+    </div>
+    <p class="note">Das Ω-N-Signet stammt aus dem Logo-Board (R3) — monochrom geführt, Varianten über Tokens steuerbar. Weitere Varianten (Kupfer, Diamond) entstehen durch einfachen Klassenwechsel.</p>
+  </section>
+
+  <section id="popups">
+    <div class="sec-label">B — Scroll-over Referenz-Popups</h2>
+    <div class="refdemo">
+      Die Video-Notes sprechen, was die <span class="ref">Text-Notizen<span class="popup"><b>Referenz · Notizen-Atlas</b><br>792 Notizen, 11 Themen — die Textseite des Archivs. Diese Info erscheint beim Scroll-over, ohne die Zeile zu unterbrechen.</span></span> schreiben — gleiche Stimme, anderes Medium. Und die <span class="ref">Mündlichkeit<span class="popup"><b>Referenz · Walter Ong</b><br>Orality and Literacy: Primär- vs. Sekundärmündlichkeit; der Reel-Monolog als tertiäre Form.</span></span> wird so zum zweiten Archiv.
+    </div>
+    <p class="note">Popup-Mechanik rein per CSS-Hover — keine Library, rund gerahmt, Pfeil nach unten. Für editionskritische Anhänge und Quellenverweise.</p>
+  </section>
+
+  <section id="infobox">
+    <div class="sec-label">C — Infoboxen · komplexe Trennformen</h2>
+    <div class="infobox">Der Platz bleibt offen: weitere Blätter, Bibliotheksbilder und Naturmotive kommen dazu — und mit ihnen Vertiefung, Anregung und Ruhe.</div>
+    <div class="infobox2">
+      <h4>Die lebende Substanz hinter den Säulen</h4>
+      <p>Jede Säule ruht auf kuratierten Werken — durchsuchbar, gefiltert nach Zweig, Typ oder Jahr.</p>
+      <div class="chiprow"><span class="chipbtn">Gesamte Bibliothek</span><span class="chipbtn">Archivistik</span><span class="chipbtn">Nur Bücher</span></div>
+    </div>
+    <p class="note">Asymmetrische Eckradien (0/44/44/44 und 44/44/0/44) als Trennform-Signatur — jede Box «zeigt» in eine Richtung.</p>
+  </section>
+
+  <section id="covers">
+    <div class="sec-label">D — Cover-Raster · Ebook-Titelblätter</h2>
+    <div class="covers">
+      <div class="cover c1"><div class="sig" style="background:#16130D;color:#F4F0E5">Ω</div><h5>Heinrich von Ofterdingen</h5><div class="line">Sajon Editions · MMXXVI</div></div>
+      <div class="cover c2"><div class="sig" style="background:#97873A;color:#0A1B2B">Ω</div><h5>Die Lehrlinge zu Sais</h5><div class="line">Sajon Editions · EPUB & PDF</div></div>
+      <div class="cover c3"><div class="sig" style="background:#3a2a08;color:#e8c876">Ω</div><h5>Hymnen an die Nacht</h5><div class="line">Gold Foil · Prägung</div></div>
+      <div class="cover c4"><div class="sig" style="background:#EFE6D4;color:#6A3E3D">Ω</div><h5>Brouillon Nr. 418</h5><div class="line">Lebendiges Archiv</div></div>
+    </div>
+    <p class="note">Einheitliches Raster (Signet / Titel / Verlagszeile) — pro Band eine Palette, Rahmung 18/40/18/40 als Cover-Signatur.</p>
+  </section>
+
+  <section id="shiny">
+    <div class="sec-label">E — Ultra-complex Shiny · Color Template Possibilitys</h2>
+    <div class="shinygrid">
+      <div class="shiny blob s-a">Juwel Flow</div>
+      <div class="shiny blob s-b">Ember Conic</div>
+      <div class="shiny blob s-c">Ethics Silk</div>
+      <div class="shiny blob s-d">Moss Orb</div>
+    </div>
+    <p class="note">Linear, Conic, Radial — alle Glanz-Varianten als token-basierte CSS-Gradienten mit Sheen-Layer. Erweiterbar pro Kampagne, respektiert prefers-reduced-motion.</p>
+  </section>
+
+  <section id="buttons">
+    <div class="sec-label">F — Buttons & Badges · alle Sparten</h2>
+    <div class="demo">
+      <span class="btn btn--primary">Primär</span><span class="btn btn--ghost">Geist</span>
+      <span class="btn btn--ethics">Ethics</span><span class="btn btn--editions">Editions</span>
+      <span class="btn btn--pub">Publishing</span><span class="btn btn--archiv">Archiv</span>
+      <span class="btn btn--gold">Gold Foil</span>
+    </div>
+    <div class="demo" style="margin-top:18px">
+      <span class="badge badge--green">Dienstleistungen</span>
+      <span class="badge badge--green">Editionen</span>
+      <span class="badge badge--amber">Empfehlungen</span>
+      <span class="badge badge--amber">Als EPUB und PDF</span>
+    </div>
+    <p class="note">Alle Buttons pill-rund (999px) mit Hover-Lift — die kantige Print-Variante ist deprecated zugunsten der Rundungsregel.</p>
+  </section>
+
+  <div class="final" style="padding:40px 0">
+    <div class="demo"><a class="btn btn--primary" href="index.html">Zurück zur Startseite</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap"><span>Sajon Design · Atelier · digitaler Hub</span><span>v1.3 · MMXXVI</span></div>
+</footer>
+</body>
+</html>
