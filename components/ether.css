@@ -1,1 +1,60 @@
-__FILE__/mnt/agents/temp/ath/ether.css
+/* ============================================================
+   components/ether.css — Aether-Schleier, Halo & Nacht-Notiz
+   Spezialkategorie Anthroposophia (Sajon Design v1.6):
+   langsames Schleier-Driften (.aurora), konzentrische
+   Aether-Ringe (.halo), Juwelnacht-Lage (.night-note) als
+   Schwester von .depth-note/.ember-note. Alles respektiert
+   prefers-reduced-motion. Verwendet in site/anthroposophia.html.
+   ============================================================ */
+
+/* Aether-Schleier: drei transluzente Dunstfelder, die langsam
+   ueber dem Farbstrom driften — Schwester von .mist, aber mit
+   horizontalem Zug statt nur Atem */
+.aurora{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(55% 38% at 18% 18%, #E9B75826 0, transparent 70%),
+    radial-gradient(48% 34% at 82% 48%, #7C5CFF2e 0, transparent 70%),
+    radial-gradient(60% 42% at 42% 84%, #D4576320 0, transparent 70%);
+  animation:veil-drift 36s ease-in-out infinite alternate;
+}
+@keyframes veil-drift{
+  0%  {opacity:.6; transform:translate(0,-10px) scale(1);}
+  50% {opacity:1;  transform:translate(14px,4px) scale(1.03);}
+  100%{opacity:.75;transform:translate(-10px,12px) scale(1);}
+}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none;}}
+
+/* Halo: konzentrische Aether-Ringe als Stations-Signet —
+   rein CSS, zwei Ringe + Kern, sanftes Pulsieren */
+.halo{position:relative;width:96px;height:96px;margin:0 auto 26px;}
+.halo::before,.halo::after{content:'';position:absolute;inset:0;border-radius:50%;}
+.halo::before{border:1.5px solid currentColor;opacity:.55;
+  animation:halo-pulse 9s ease-in-out infinite;}
+.halo::after{inset:22px;border:1px dashed currentColor;opacity:.7;
+  animation:halo-pulse 9s ease-in-out infinite 1.5s;}
+.halo .core{position:absolute;inset:40px;border-radius:50%;background:currentColor;opacity:.85;
+  box-shadow:0 0 22px currentColor;}
+@keyframes halo-pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.07);opacity:.85}}
+@media(prefers-reduced-motion:reduce){.halo::before,.halo::after{animation:none;}}
+
+/* Nacht-Notiz: Juwelnacht-Lage fuer dunkle Stationen —
+   Text hell auf Nachtviolett, steht selbst wie eine Papier-Lage
+   auf dem Strom. Schwester von .depth-note (Jungle) und
+   .ember-note (Vulkan) */
+.night-note{background:#1A1428;color:#E4DEF5;border-radius:66px 48px 70px 50px/46px 62px 50px 64px;
+  padding:40px 46px;max-width:760px;margin:56px auto;font-size:17px;box-shadow:0 18px 46px #01013788;position:relative;z-index:1;}
+.night-note b{font-weight:600;color:#B9A7FF;}
+
+/* Sternen-Feld: Punktschicht fuer die Aether-Station, rein CSS */
+.stars{position:relative;overflow:hidden;}
+.stars::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 12% 24%, #F4F0E5 1.2px, transparent 1.8px),
+    radial-gradient(circle at 34% 68%, #F4F0E5 1px, transparent 1.6px),
+    radial-gradient(circle at 58% 18%, #E9B758 1.2px, transparent 1.8px),
+    radial-gradient(circle at 76% 54%, #F4F0E5 1px, transparent 1.6px),
+    radial-gradient(circle at 90% 30%, #B9A7FF 1.2px, transparent 1.8px),
+    radial-gradient(circle at 22% 86%, #F4F0E5 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 88%, #F4F0E5 1px, transparent 1.6px);
+  background-size:340px 340px;opacity:.8;}

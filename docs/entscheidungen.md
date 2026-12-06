@@ -1,1 +1,109 @@
-__FILE__/mnt/agents/temp/ath/entscheidungen.md
+# Entscheidungen & Begruendungen
+
+Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, warum).
+
+## 2026-12-05 — Scaffold
+- Repo vor Design-Feinabstimmung angelegt: Design-Sprache wird an realen Assets gebaut, Versionierung von Tag 1.
+- Euria-Mindmapping (1h) liefert Example Sheets als Ausgangspunkt; bekannte Euria-Fehler (falsche Emails, Code-Fehler) -> alles vor Uebernahme pruefen.
+
+## 2026-12-05 — Rein digitaler Hub (Nutzeranweisung)
+- Keine Mail-Adressen, Orte, Namen im Repo: Sajon Design ist ein rein digitaler
+  Grafik-/Design-Hub, per GitHub ans Oekosystem gekoppelt (Cover, Buttons, Fonts,
+  Paletten, Logos, Headings, Farbstudien, Webdesign, Lernwerkstatt, Bildgen,
+  Schriftsatz, Print). Kontakt- und Impressum-Daten gehoeren nicht hierher.
+- Phase-5 index.html entsprechend bereinigt: mailto:design@sajon.net (unverifiziert)
+  entfernt, «Sajon GmbH · Bern» -> «Sajon GmbH · digital».
+
+## 2026-12-05 — tokens.css v1 (Screenshot-verifiziert)
+- 6 Sparten-Paletten konsolidiert. Screenshot-Samples (Median, Toleranz ±8)
+  schlagen Euria-Naeherungen wo beides vorliegt; Euria-Werte ohne Sample als
+  [EURIA] markiert. Details: docs/farbstudie-screenshots.md.
+- Webfont: Source Serif 4 (Display+Fliess) + System-Sans als UI-Begleiter —
+  deckt sich mit Euria-Empfehlung und der gewuenschten News-Roman-Richtung
+  (nicht 1:1). PT Serif / Libre Baskerville als Fallback notiert.
+
+## 2026-12-05 — tokens.css v1.1 (Runde 2)
+- Editions-Petrol auf #0A1B2B korrigiert (Screenshot schlaegt Euria-Naeherung);
+  Euria-Gelb #F2C200 im Sample nicht gefunden -> deprecated, Gold-Serif ist #97873A.
+- Neue Tokens: shop-teal, badge-green/amber, panel-sky, gmbh-dark/-green,
+  Kunst-Palette --sd-art-* aus den FB-Collagen (Lichtfarbenkunst).
+- Formensprache R2 in docs/farbstudie-runde2.md (Linien-Icons, Kasten, Badges,
+  Dark-Heroes) — Vorlage fuer components/icons.css und Karten-Varianten.
+
+## 2026-12-05 — tokens.css v1.2 (Runde 3)
+- BibLioSum-Kategorie-Farbkodierung als --sd-biblio-* (violet/blue/red/olive/green) —
+  thematische Farbcodierung, Schwester des Archiv-Tag-Systems.
+- Kunst-Palette erweitert (sunset/gelb/ember/rose/plum).
+- SAJΩN-Wortmarke als Logo-Template dokumentiert (docs/farbstudie-runde3.md):
+  Omega-N-Signet, monochrom. Vorlage fuer templates/logo/.
+
+## 2026-12-05 — v1.3 Rundungen & Metall-Glanz (Nutzeranweisung)
+- Keine 90°-Ecken mehr: organische border-radius-Formen (.oval/.blob/.shield),
+  SVG-Wellen-Trenner, asymmetrische Eckradien als Trennform-Signatur (Infoboxen
+  0/44/44/44 bzw. 44/44/0/44, Cover 18/40/18/40). Buttons bleiben pill-rund (999px).
+- Metall-Gradient-Tokens: --gold-lin, --copper-lin, --diamond-lin, --rare-lin
+  mit Sheen-Layer (keyframes sheen), respektiert prefers-reduced-motion.
+- Microelectronic-Atmosphere: circuit-Pattern-Panel (BibLioSum) mit rounded nodes
+  und Connector-Traces — rein CSS, keine Library.
+- Neue Unterseite site/atelier.html als Demo-Raum: Logo-Templates (SAJΩN Positiv/
+  Negativ/Gold-Foil), Scroll-over Referenz-Popups (reiner CSS-Hover), Infoboxen,
+  Cover-Raster, Shiny-Templates (Juwel Flow, Ember Conic, Ethics Silk, Moss Orb),
+  Buttons & Badges aller Sparten.
+
+## 2026-12-05 — v1.4 Jungle-Spezialkategorie Naturinformatik (Nutzeranweisung)
+- Lesbarkeits-Regel: Text liegt immer auf grosszuegig gepolsterten Papier-Lagen
+  (.paper--snow glitzerndes Schneeweiss, .paper--aged gealtertes Beige/Braun) —
+  keine Form schneidet Text ab, Padding >= 40px, keine Texte direkt auf dem
+  Farbstrom.
+- Neue Unterseite site/jungle.html: Farb-Expeditionsatlas mit durchgehendem
+  vertikalem Farbwandel ueber die gesamte Dokumenthoehe (entfaltet sich beim
+  Scrollen): Hellgruen -> Bluetenstaub/Mattgelb -> Fluss-Tuerkis -> Wasserblau
+  -> Tiefenblau (tiefenentspannend) -> Dunkelgruen -> Wald/Waldlichtung ->
+  Pflanzen-/Blumengruen -> Blueten-Regenbogen (7 Blueten mit Botanik-Namen).
+- Stationen statt Boxen: Specimen-Karten (runde Farbprobe + Botanik-Name + Hex
+  + Verwendung) im Humboldt-Skizzenbuch-Stil, gestrichelte Linien statt harter
+  Rahmen, gepunktete Blatt-Trenner.
+- Traumhafte Wandlung: .mist-Atem (28s), .river-Strom (60s background-flow),
+  alles respektiert prefers-reduced-motion.
+- tokens.css v1.3: --sd-jgl-* Block (33 Tokens) angehaengt, Marker [JGL]
+  (kuratiert, screenshot-ungeprueft).
+
+## 2026-12-05 — v1.5 Vulkan + Komponenten-Extraktion (Nutzeranweisung)
+- Extraktion: components/paper.css (Papier-Lagen), components/specimens.css
+  (Humboldt-Specimen, Trennformen, Blueten/Kristall-Drehform), components/river.css
+  (.mist Atem, .river Strom, .river-cap) — wiederverwendbarer Naturinformatik-
+  Baukasten, aus jungle.html/vulkan.html destilliert.
+- Neue Unterseite site/vulkan.html: Feuer-Expeditionsatlas, Schwester des
+  Jungles. Beruhigende Steigerung als vertikaler Strom: Basalt/Obsidian ->
+  Glut -> Lava -> Magma-Gold/Schwefel -> Rauch/Asche/Bims -> Mineral-Regenbogen
+  (7 Kristalle: Zinnober, Schwefel, Malachit, Azurit, Amethyst, Haematit, Kalzit).
+  Gleiche Papier-Lagen, Specimen-Form und Strom-Mechanik wie der Jungle;
+  .ember-note als Glut-Schwester der .depth-note. Footer-Farbe kontextabhaengig
+  (heller Strom -> dunkler Footer-Text).
+- tokens.css v1.4: --sd-vln-* Block (26 Tokens), Marker [VLN].
+- Navigation: index.html (beide Dropdowns), jungle.html und atelier.html
+  verlinken Vulkan; vulkan.html verlinkt Jungle.
+
+## 2026-12-06 — v1.6 Anthroposophia-Spezialkategorie Aetherkunst (Nutzeranweisung)
+- Nutzeranweisung: Anthroposophia-Platzhalter aktivieren — nicht durch Shot-Patching,
+  sondern als kreative Neukomposition auf Basis der vorhandenen, screenshot-
+  verifizierten Paletten. Erbprinzip: KEIN neuer Hexwert erfunden, alle 17
+  --sd-ath-* Tokens sind kuratierte Erbfarben aus Archiv/Editions/Ethics (R1)
+  und Lichtfarbenkunst (R2/R3). Marker [ATH].
+- tokens.css v1.5: --sd-ath-* Block (17 Tokens) ersetzt den Platzhalter.
+  Strom-Logik = Tageslauf des Lichts: Morgenroete (Creme/Gold/Gelb) ->
+  Tagesblau (Editions) -> Abendroete (Rose/Sunset/Plum) -> Juwelnacht
+  (Ethics/art-night) -> Sternenaehter (ether-core/-dim + Goldstern/Sternlicht).
+- Neue Komponente components/ether.css: .aurora (Schleier-Drift 36s,
+  Schwester von .mist), .halo (konzentrische Aether-Ringe, 9s Puls),
+  .night-note (Juwelnacht-Lage, Schwester von .depth-note/.ember-note),
+  .stars (CSS-Sternenschicht). Alles prefers-reduced-motion-sicher.
+- Neue Unterseite site/anthroposophia.html: Expedition III, fuenf Stationen
+  mit Humboldt-Specimens, Papier-Regel erweitert um .paper--night (dunkle
+  Papier-Lage: helle Schrift, gleiche Polster, gleiche Rundung), sieben
+  Aetherblueten als Sterne, .river-Langprobe des Gesamtstroms.
+- Navigation: index.html verlinkt Anthroposophia in beiden Dropdowns + neuer
+  Expeditions-Teaserblock (alle drei Schwestern); anthroposophia.html
+  verlinkt Jungle/Vulkan/Atelier/Index. Footer Haus-Atlas v1.6.
+- Offen bleibt: Anthroposophia-Auftritt-Screenshots zur nachtraeglichen
+  Verifikation, sobald der Auftritt live ist.
