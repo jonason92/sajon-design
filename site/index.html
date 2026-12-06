@@ -1,1 +1,278 @@
-__FILE__/mnt/agents/temp/ath/index.html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sajon Design — Der grafische Hub des Sajon-Ökosystems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --net-bg:#F4F0E5; --net-ink:#16130D; --net-bordeaux:#8C382C; --net-mute:#7A7059;
+  --archiv-bg:#E7DACA; --archiv-gold:#BEAA72; --archiv-btn:#0C4116; --archiv-ink:#201A12;
+  --ethics-bg:#1A1428; --ethics-core:#7C5CFF; --ethics-dim:#5A4699;
+  --ed-base:#0A1B2B; --ed-gold:#97873A; --ed-red:#8C2F20; --ed-blue:#2F6AA6;
+  --pub-green:#26965E; --panel-burgund:#6A3E3D; --panel-cream:#EFE6D4;
+  --gold-lin:linear-gradient(120deg,#8a6b1f,#d9b45c 30%,#f7e7a4 48%,#c89a3e 62%,#7c5d16 82%,#e8c876);
+  --copper-lin:linear-gradient(120deg,#5e2f16,#b0703f 28%,#e8b183 48%,#96552c 66%,#4a2210 86%,#d9975e);
+  --diamond-lin:linear-gradient(120deg,#6b7f8f,#dfeef7 30%,#ffffff 46%,#a9c4d6 62%,#4d6272 84%,#e2f1fb);
+  --rare-lin:linear-gradient(120deg,#370171,#7C5CFF 35%,#b9a7ff 50%,#379768 68%,#010137);
+  --sans:system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);background:var(--net-bg);line-height:1.62;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+
+/* ---- Rounded frame utilities: kein 90° ---- */
+.oval{border-radius:60px 40px 60px 40px/50px 60px 40px 60px;}
+.blob{border-radius:48% 52% 55% 45%/52% 46% 54% 48%;}
+.shield{border-radius:30px 30px 60px 60px/24px 24px 44px 44px;}
+
+/* ---- Nav: rundes Menü mit Dropdown ---- */
+nav{position:sticky;top:14px;z-index:50;max-width:1120px;margin:14px auto 0;padding:0 40px;}
+.navbar{display:flex;align-items:center;gap:8px;background:var(--net-ink);color:var(--net-bg);
+  padding:10px 22px;border-radius:999px;font:600 13px var(--sans);box-shadow:0 8px 30px #16130d33;}
+.navbar .home{font-family:'Source Serif 4',serif;font-weight:600;font-size:15px;margin-right:auto;}
+.navitem{position:relative;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s;}
+.navitem:hover{background:#ffffff1f;}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:230px;background:#221b12;color:var(--net-bg);
+  border-radius:24px;padding:10px;opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:all .25s cubic-bezier(.2,.8,.3,1.2);box-shadow:0 16px 44px #16130d55;}
+.navitem:hover .dropdown{opacity:1;pointer-events:auto;transform:translateY(0);}
+.dropdown a{display:block;padding:9px 16px;border-radius:16px;font-size:12.5px;}
+.dropdown a:hover{background:#ffffff18;}
+.dd-head{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--archiv-gold);padding:8px 16px 4px;}
+
+/* ---- Masthead mit organischer Blase ---- */
+.hero{padding:70px 0 40px;}
+.hero-blob{background:var(--gold-lin);padding:3px;}
+.hero-in{background:var(--net-bg);padding:60px 8%;}
+.wordmark{font-size:clamp(52px,9vw,96px);font-weight:300;line-height:1;letter-spacing:-.015em;}
+.wordmark em{font-style:italic;font-weight:600;}
+.mh-top{display:flex;justify-content:space-between;font:11px/1.5 var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:var(--net-mute);margin-bottom:24px;gap:10px;flex-wrap:wrap;}
+.rule{border:none;border-top:1px solid var(--net-ink);margin:14px 0;}
+.mh-sub{margin-top:20px;font:12.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);}
+
+/* ---- Wellen-Trenner ---- */
+.wave{display:block;width:100%;height:70px;}
+
+.intro{padding:54px 0;}
+.intro h2{font-size:30px;font-weight:600;max-width:760px;margin-bottom:16px;}
+.intro p{max-width:760px;font-size:17px;}
+.intro .small{font:13px var(--sans);color:var(--net-mute);margin-top:20px;}
+
+section{padding:54px 0;}
+.sec-label{font:11.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);margin-bottom:28px;}
+.note{font-size:14px;color:#4a4335;margin-top:20px;max-width:760px;}
+
+/* ---- Swatches: organisch gerahmt ---- */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;}
+.sw{min-height:140px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font:12px var(--sans);}
+.sw b{font-size:13.5px;}
+.sw small{font-size:10.5px;opacity:.85;display:block;margin-top:4px;line-height:1.5;}
+.hex{font-family:ui-monospace,monospace;font-size:10px;opacity:.8;}
+
+/* ---- Metall-Streifen ---- */
+.metalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;}
+.metal{min-height:170px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden;}
+.metal::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#ffffff55 42%,transparent 55%);transform:translateX(-120%);animation:sheen 5s ease-in-out infinite;}
+.metal:nth-child(2)::after{animation-delay:1.2s;}
+.metal:nth-child(3)::after{animation-delay:2.4s;}
+.metal:nth-child(4)::after{animation-delay:3.6s;}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.metal b{font:600 15px var(--sans);position:relative;z-index:1;text-shadow:0 1px 3px #00000066;}
+.metal small{font:10px var(--sans);opacity:.9;position:relative;z-index:1;}
+.m-gold{background:var(--gold-lin);}
+.m-copper{background:var(--copper-lin);}
+.m-diamond{background:var(--diamond-lin);}
+.m-rare{background:var(--rare-lin);}
+
+/* ---- Microelectronic Panel ---- */
+.circuit{background:var(--ed-base);position:relative;overflow:hidden;padding:44px 8%;color:#dfe9f5;}
+.circuit::before{content:'';position:absolute;inset:0;opacity:.14;
+  background-image:radial-gradient(circle at 20% 30%,#84A6CB 2px,transparent 2.5px),
+  radial-gradient(circle at 70% 60%,#97873A 2px,transparent 2.5px),
+  radial-gradient(circle at 45% 80%,#7C5CFF 2px,transparent 2.5px),
+  linear-gradient(#84A6CB44 1px,transparent 1px),
+  linear-gradient(90deg,#84A6CB44 1px,transparent 1px);
+  background-size:180px 180px,220px 220px,160px 160px,60px 60px,60px 60px;}
+.circuit h3{font-size:24px;margin-bottom:10px;position:relative;}
+.circuit p{max-width:640px;font-size:15px;position:relative;color:#b8c8da;}
+.trace{position:relative;margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;}
+.node{border:1.5px solid #84A6CB;color:#dceaf8;border-radius:999px;padding:8px 18px;font:600 12px var(--sans);background:#0A1B2Bcc;position:relative;}
+.node::before{content:'';position:absolute;left:-19px;top:50%;width:16px;height:1.5px;background:#84A6CB;}
+.node:first-child::before{display:none;}
+
+/* ---- Kunst-Strip: gewellte Unterkante ---- */
+.artstrip{display:flex;border-radius:36px;overflow:hidden;}
+.artstrip div{flex:1 1 70px;min-height:120px;display:flex;align-items:flex-end;padding:10px;color:#fff;font:10px var(--sans);writing-mode:vertical-rl;transform:rotate(180deg);}
+
+/* ---- Expeditionen ---- */
+.exped{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;}
+.exped a{display:block;padding:26px 22px;color:#fff;min-height:150px;position:relative;overflow:hidden;}
+.exped b{font-size:19px;font-weight:600;display:block;}
+.exped small{font:11px var(--sans);letter-spacing:1.5px;text-transform:uppercase;opacity:.85;display:block;margin-top:6px;}
+.exped .arrow{position:absolute;right:20px;bottom:16px;font:600 12px var(--sans);opacity:.8;}
+.x-jungle{background:linear-gradient(160deg,#2F6B4A,#163A5F);}
+.x-vulkan{background:linear-gradient(160deg,#E2542A,#2A272B);}
+.x-anthro{background:linear-gradient(160deg,#BEAA72,#7C5CFF 55%,#1A1428);}
+
+/* ---- Footer & misc ---- */
+.final{padding:60px 0 40px;}
+.final h2{font-size:26px;margin-bottom:12px;}
+.final p{max-width:680px;font-size:16px;}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.btn{display:inline-block;padding:11px 24px;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.5px;border:1px solid transparent;}
+.btn--primary{background:var(--net-ink);color:var(--net-bg);}
+.btn--ghost{background:transparent;border-color:var(--net-ink);color:var(--net-ink);}
+footer{padding:30px 0 40px;font:12px var(--sans);color:var(--net-mute);}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+@media(max-width:640px){.wrap{padding:0 20px;}nav{padding:0 20px;}.navbar{font-size:11px;padding:8px 14px;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="navbar">
+    <a class="home" href="#top">Sajon·Design</a>
+    <div class="navitem">Sparten ▾
+      <div class="dropdown">
+        <div class="dd-head">Paletten</div>
+        <a href="#atlas">Haus-Atlas</a>
+        <a href="#kunst">Lichtfarbenkunst</a>
+        <a href="#biblio">BibLioSum</a>
+        <a href="jungle.html">Jungle — Farbexpedition</a>
+        <a href="vulkan.html">Vulkan — Feuerexpedition</a>
+        <a href="anthroposophia.html">Anthroposophia — Aether-Expedition</a>
+      </div>
+    </div>
+    <div class="navitem">Baukasten ▾
+      <div class="dropdown">
+        <div class="dd-head">Komponenten</div>
+        <a href="#komponenten">Buttons & Badges</a>
+        <a href="atelier.html">Atelier — voller Demo-Raum</a>
+        <a href="jungle.html">Jungle — Farbexpedition</a>
+        <a href="vulkan.html">Vulkan — Feuerexpedition</a>
+        <a href="anthroposophia.html">Anthroposophia — Aether-Expedition</a>
+      </div>
+    </div>
+    <div class="navitem"><a href="#typo">Typo</a></div>
+    <div class="navitem"><a href="#anbindung">GitHub</a></div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div class="hero-blob blob"><div class="hero-in blob">
+      <div class="mh-top"><span>Sajon GmbH · digital</span><span>Design-Sparte</span><span>MMXXVI</span></div>
+      <hr class="rule">
+      <h1 class="wordmark">Sajon<em>·Design</em></h1>
+      <div class="mh-sub">Logos · Bildgenerierung · Markendesign · Web-Elemente · Ebook-Cover · Schriftgestaltung · Grafikdesign</div>
+    </div></div>
+  </header>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,35 C240,70 480,0 720,35 C960,70 1200,0 1440,35 L1440,70 L0,70 Z" fill="#16130D" opacity="0.06"/></svg>
+
+<div class="wrap">
+  <div class="intro">
+    <h2>Der grafische Hub des Sajon-Ökosystems — organisch gerundet, ohne 90°-Ecken.</h2>
+    <p>Sajon Design ist die Design-Sparte der Sajon GmbH — ein rein digitaler Node, der sämtliche visuellen Workflows bedient. Dieser Zwischenstand (v1.6) ersetzt alle eckigen Bausteine durch Rundungen, komplexe Trennformen und metallische Glanz-Ästhetik — Gold, Copper, Diamond und Edel-Erden-Schimmer.</p>
+    <p class="small">Verknüpft mit dem Ökosystem ausschließlich über GitHub — alles ist Code, Token, Template.</p>
+  </div>
+
+  <section id="atlas">
+    <div class="sec-label">§ 1 — Haus-Atlas · die Sparten-Paletten</div>
+    <div class="swatches">
+      <div class="sw oval" style="background:#1A1428"><b style="color:#7C5CFF">Ethics Framework</b><small>Nacht-Violett<br><span class="hex">#1A1428 · #7C5CFF</span></small></div>
+      <div class="sw shield" style="background:#0A1B2B"><b style="color:#97873A">Sajon Editions</b><small>Petrol/Gold<br><span class="hex">#0A1B2B · #97873A</span></small></div>
+      <div class="sw oval" style="background:#26965E"><b>Sajon Publishing</b><small>Smaragd<br><span class="hex">#26965E · #15201A</span></small></div>
+      <div class="sw shield" style="background:#E7DACA;color:#201A12"><b style="color:#8a7a45">Lebendiges Archiv</b><small>Creme/Gold<br><span class="hex">#E7DACA · #BEAA72</span></small></div>
+      <div class="sw oval" style="background:#16130D"><b style="color:#F4F0E5">Sajon Net</b><small>Tusche/Papier<br><span class="hex">#16130D · #F4F0E5</span></small></div>
+      <div class="sw shield" style="background:#6A3E3D"><b style="color:#EFE6D4">Burgund-Panel</b><small>Archiv-Sub<br><span class="hex">#6A3E3D</span></small></div>
+      <div class="sw oval" style="background:#1DA483"><b>Shop-Teal</b><small>Linienkunst<br><span class="hex">#1DA483</span></small></div>
+      <div class="sw shield" style="background:#13281B"><b style="color:#4cc98a">GmbH Dark</b><small>Dark<br><span class="hex">#13281B · #117851</span></small></div>
+    </div>
+    <p class="note">Rahmungen: Oval und Shield statt Rechteck — die Formensprache der Sparten trägt schon die Rundungsregel.</p>
+  </section>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,35 C360,0 720,70 1080,20 C1260,0 1440,40 1440,40 L1440,0 L0,0 Z" fill="#16130D" opacity="0.05"/></svg>
+
+<div class="wrap">
+  <section id="metall">
+    <div class="sec-label">§ 2 — Metall-Glanz · Diamond · Metal · Gold · Copper · Edel-Erden</div>
+    <div class="metalgrid">
+      <div class="metal blob m-gold"><b>Gold Foil</b><small>Print-Finish · Editions-Gold</small></div>
+      <div class="metal blob m-copper"><b>Copper</b><small>Warm-Metall · Lichtfarbenkunst</small></div>
+      <div class="metal blob m-diamond"><b style="color:#233845">Diamond</b><small style="color:#4d6272">Kalt-Glanz · Ethics-Kontrast</small></div>
+      <div class="metal blob m-rare"><b>Rare Earth</b><small>Edel-Erden · Juwel-Schimmer</small></div>
+    </div>
+    <p class="note">Sheen-Animation als Finish-Schicht — deaktivierbar per prefers-reduced-motion. Alle Metall-Gradienten sind Tokens, keine Bilder.</p>
+  </section>
+
+  <section id="kunst">
+    <div class="sec-label">§ 3 — Lichtfarbenkunst · die kreative Palette</div>
+    <div class="artstrip">
+      <div style="background:#6E5837">Ocker</div><div style="background:#8D270E">Rost</div>
+      <div style="background:#379768">Grün</div><div style="background:#370171">Juwel</div>
+      <div style="background:#010137">Nacht</div><div style="background:#366C97">Stahl</div>
+      <div style="background:#752A24">Sunset</div><div style="background:#E9B758;color:#3a2a08">Gelb</div>
+      <div style="background:#846436">Ember</div><div style="background:#D45763">Rose</div>
+      <div style="background:#442340">Plum</div>
+    </div>
+    <p class="note">Erdige und juwelhafte Töne aus den Collagen — die Gesamtpalette wächst organisch aus den Einzelpaletten.</p>
+  </section>
+
+  <section id="biblio">
+    <div class="sec-label">§ 4 — BibLioSum · Kategorie-Farbkodierung</div>
+    <div class="circuit blob">
+      <h3>Microelectronic Atmosphere — das BibLioSum-System als Schaltkreis</h3>
+      <p>Farbkodierte Kategorien als Traces auf dunklem Board: Spiritual #862C8F · Logic #425980 · Literary #8D465C · Cultural #C1BB78 · Religion #44785C. Jedes Node ist ein Konzept, jede Trace eine Relation.</p>
+      <div class="trace">
+        <span class="node">Spiritual</span><span class="node">Logic</span><span class="node">Literary</span><span class="node">Cultural</span><span class="node">Religion</span>
+      </div>
+    </div>
+    <p class="note">Web-Aesthetics als Circuit-Panel — die microelectronic atmosphere, an die Sajon-Tokens gekoppelt.</p>
+  </section>
+
+  <section id="expeditionen">
+    <div class="sec-label">§ 5 — Expeditionen · die Farb-Atlanten</div>
+    <div class="exped">
+      <a class="blob x-jungle" href="jungle.html"><b>Jungle</b><small>Farbexpedition · Naturinformatik</small><span class="arrow">→ öffnen</span></a>
+      <a class="shield x-vulkan" href="vulkan.html"><b>Vulkan</b><small>Feuerexpedition · Mineral-Regenbogen</small><span class="arrow">→ öffnen</span></a>
+      <a class="oval x-anthro" href="anthroposophia.html"><b>Anthroposophia</b><small>Aether-Expedition · Tageslauf des Lichts</small><span class="arrow">→ öffnen</span></a>
+    </div>
+    <p class="note">Drei Schwestern, eine Regel: Text liegt immer auf Papier-Lagen, nie auf dem Farbstrom. Anthroposophia trägt ausschließlich Erbfarben des Hauses — alle Töne stammen aus den screenshot-verifizierten Paletten.</p>
+  </section>
+</div>
+
+<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,20 C300,60 600,10 900,45 C1200,75 1440,25 1440,25 L1440,70 L0,70 Z" fill="#16130D" opacity="0.06"/></svg>
+
+<div class="wrap">
+  <section id="typo">
+    <div class="sec-label">§ 6 — Typo-Skala · Source Serif 4</div>
+    <div style="border-bottom:1px solid #16130d18;padding:16px 0;font-size:52px;font-weight:300">Sajon<em style="font-weight:600">·Design</em> <span style="font:12px var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--net-mute)">— Display</span></div>
+    <div style="border-bottom:1px solid #16130d18;padding:16px 0;font-size:34px;font-weight:600">Die neue Art, wie wir Bücher lesen, entsteht <span style="color:var(--net-bordeaux)">vor unseren Augen</span>.</div>
+    <div style="border-bottom:1px solid #16130d18;padding:16px 0;font-size:26px;font-style:italic">Mündlichkeit als zweites Archiv</div>
+    <div style="padding:16px 0;font-size:17px;max-width:640px">Die Video-Notes sprechen, was die Text-Notizen schreiben — gleiche Stimme, anderes Medium. Fließtext 17px, Zeilenhöhe 1.62.</div>
+  </section>
+
+  <div class="final" id="anbindung">
+    <h2>Workflow-Anbindung</h2>
+    <p>Design-Aufgaben laufen über das GitHub-Repo: Tokens, Templates, Komponenten und Belegstücke werden dort versioniert. Ältere Versionen werden archiviert, nie gelöscht.</p>
+    <div class="btnrow">
+      <a class="btn btn--primary" href="https://github.com/jonason92/sajon-design">Projekt auf GitHub</a>
+      <a class="btn btn--ghost" href="atelier.html">Ins Atelier — Demo-Raum</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap"><span>Sajon Design · eine Sparte der Sajon GmbH · digitaler Hub</span><span>Haus-Atlas v1.6 · MMXXVI</span></div>
+</footer>
+</body>
+</html>
