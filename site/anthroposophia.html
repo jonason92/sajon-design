@@ -1,1 +1,196 @@
-__FILE__/mnt/agents/temp/ath/anthroposophia.html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthroposophia — Aether-Expedition · Sajon Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../components/paper.css">
+<link rel="stylesheet" href="../components/specimens.css">
+<link rel="stylesheet" href="../components/river.css">
+<link rel="stylesheet" href="../components/ether.css">
+<style>
+:root{
+  --net-ink:#16130D; --net-bg:#F4F0E5; --net-bordeaux:#8C382C; --net-mute:#7A7059;
+  --sans:system-ui,-apple-system,sans-serif;
+  --ath-dawn-1:#E7DACA; --ath-dawn-2:#BEAA72; --ath-dawn-3:#E9B758;
+  --ath-day-1:#84A6CB;  --ath-day-2:#366C97;  --ath-day-3:#2F6AA6;
+  --ath-dusk-1:#D45763; --ath-dusk-2:#752A24; --ath-dusk-3:#442340;
+  --ath-night-1:#370171;--ath-night-2:#2A2050;--ath-night-3:#1A1428;--ath-night-4:#010137;
+  --ath-ether-1:#7C5CFF;--ath-ether-2:#5A4699;--ath-gold:#97873A;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Source Serif 4',Georgia,serif;color:var(--net-ink);line-height:1.62;
+  /* Der Aether-Strom: durchgehender vertikaler Farbwandel ueber die
+     gesamte Dokumenthoehe — Morgenroete -> Tageslicht -> Abendroete
+     -> Juwelnacht -> Sternenaehter. Entfaltet sich beim Scrollen. */
+  background:linear-gradient(180deg,
+    #F4F0E5 0%, #E7DACA 6%, #BEAA72 12%, #E9B758 18%,
+    #84A6CB 27%, #366C97 34%, #2F6AA6 40%,
+    #D45763 49%, #752A24 55%, #442340 61%,
+    #370171 69%, #2A2050 75%, #1A1428 82%, #010137 90%,
+    #2A2050 95%, #5A4699 100%);
+}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 40px;position:relative;z-index:1;}
+
+/* ---- Nav: runde Pille wie im Haus ---- */
+nav{position:sticky;top:14px;z-index:50;max-width:1120px;margin:14px auto 0;padding:0 40px;}
+.navbar{display:flex;align-items:center;gap:8px;background:var(--net-ink);color:var(--net-bg);
+  padding:10px 22px;border-radius:999px;font:600 13px var(--sans);box-shadow:0 8px 30px #01013766;}
+.navbar .home{font-family:'Source Serif 4',serif;font-weight:600;font-size:15px;margin-right:auto;}
+.navitem{padding:8px 14px;border-radius:999px;transition:background .2s;}
+.navitem:hover{background:#ffffff1f;}
+
+/* ---- Kopf: Titel auf Papier, Halo-Signet ---- */
+header{padding:64px 0 8px;text-align:center;}
+.kicker{font:11.5px var(--sans);letter-spacing:3px;text-transform:uppercase;color:#5b4a1e;margin-bottom:14px;}
+h1{font-size:clamp(40px,7vw,74px);font-weight:300;line-height:1.05;letter-spacing:-.01em;}
+h1 em{font-style:italic;font-weight:600;}
+.lede{max-width:680px;margin:18px auto 0;font-size:17.5px;}
+.sub{font:12.5px var(--sans);letter-spacing:2.5px;text-transform:uppercase;color:#6d5a22;margin-top:22px;}
+
+/* ---- Stationen ---- */
+.station-no{font:11px var(--sans);letter-spacing:3px;text-transform:uppercase;color:var(--net-bordeaux);margin-bottom:10px;}
+.paper h2{font-size:30px;font-weight:600;margin-bottom:12px;}
+.paper p{max-width:680px;font-size:16.5px;}
+.paper--night h2{color:#F4F0E5;}
+.paper--night p{color:#CFC8E8;}
+.paper--night .station-no{color:#B9A7FF;}
+
+/* Nacht-Papier: dunkle Lage, gleiche Polster-Regel */
+.paper--night{
+  background:
+    radial-gradient(28% 22% at 80% 14%, #7C5CFF14 0, transparent 70%),
+    radial-gradient(20% 18% at 12% 84%, #E9B75810 0, transparent 70%),
+    linear-gradient(150deg,#221B3A,#1A1428 55%,#120E1E);
+  color:#E4DEF5;box-shadow:0 24px 60px #01013788;
+}
+.paper--night .spec{border-bottom-color:#f4f0e52a;}
+.paper--night .hex{color:#a99ec7;}
+.paper--night .use{color:#bfb4dd;}
+.paper--night .bloom span{color:#a99ec7;}
+
+/* Fusssnote kontextabhaengig: unten dunkler Strom -> helle Schrift */
+footer{padding:60px 0 46px;font:12px var(--sans);color:#CFC8E8;position:relative;z-index:1;}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+footer a{text-decoration:underline;}
+@media(max-width:640px){.wrap{padding:0 20px;}nav{padding:0 20px;}}
+</style>
+</head>
+<body>
+
+<div class="aurora"></div>
+
+<nav>
+  <div class="navbar">
+    <a class="home" href="index.html">Sajon·Design</a>
+    <a class="navitem" href="jungle.html">Jungle</a>
+    <a class="navitem" href="vulkan.html">Vulkan</a>
+    <a class="navitem" href="atelier.html">Atelier</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header>
+    <div class="paper paper--snow" style="margin-top:26px;">
+      <div class="halo" style="color:var(--ath-gold);"><span class="core"></span></div>
+      <div class="kicker">Spezialkategorie Aetherkunst · Expedition III</div>
+      <h1>Anthro<em>posophia</em></h1>
+      <p class="lede">Der Aether-Expeditionsatlas: eine Reise durch den Tageslauf des Lichts — von der Morgenröte über das Tagesblau und die Abendröte in die Juwelnacht bis zum Sternenäther. Jeder Ton ist ein Erbe des Hauses: Alle Werte stammen aus den screenshot-verifizierten Sajon-Paletten (Archiv, Editions, Ethics, Lichtfarbenkunst).</p>
+      <div class="sub">Morgenröte · Tageslicht · Abendröte · Juwelnacht · Sternenäther</div>
+    </div>
+  </header>
+
+  <!-- Station I — Morgenroete -->
+  <section class="paper paper--snow">
+    <div class="station-no">Station I · Morgenröte</div>
+    <h2>Goldenes Erwachen</h2>
+    <p>Der Tag beginnt im Creme des Lebendigen Archivs: erst mattes Pergament, dann Gold, dann der helle Gelbblitz der Collagen-Sunsets. Die Morgenröte trägt die Archiv-Temperatur — warm, papieren, einladend.</p>
+    <div class="specgrid">
+      <div class="spec"><span class="dot" style="background:#E7DACA"></span><div><b>Morgen-Creme</b><span class="hex">#E7DACA · archiv-bg [SHOT R1]</span><span class="use">Grundton aller Früh-Lagen</span></div></div>
+      <div class="spec"><span class="dot" style="background:#BEAA72"></span><div><b>Morgen-Gold</b><span class="hex">#BEAA72 · archiv-gold [SHOT R1]</span><span class="use">Akzente, Linien, Siegel</span></div></div>
+      <div class="spec"><span class="dot" style="background:#E9B758"></span><div><b>Aurora-Gelb</b><span class="hex">#E9B758 · art-gelb [R3]</span><span class="use">Lichtblitz, Hover-Glanz</span></div></div>
+    </div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,64 480,0 720,32 C960,64 1200,0 1440,32" fill="none" stroke="#84A6CB" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+
+  <!-- Station II — Tageslicht -->
+  <section class="paper paper--snow">
+    <div class="station-no">Station II · Tageslicht</div>
+    <h2>Das klare Blau der Editions</h2>
+    <p>Zur Mittagshöhe kühlt der Strom ab: Himmelblau, Stahl, Petrol — die Editions-Familie übernimmt. Hier wird das Licht sachlich; Kontraste für Lesefluss und Typo entstehen in dieser Höhe.</p>
+    <div class="specgrid">
+      <div class="spec"><span class="dot" style="background:#84A6CB"></span><div><b>Mittagshimmel</b><span class="hex">#84A6CB · editions-sky [SHOT R1]</span><span class="use">Flächen-Highlight, Links</span></div></div>
+      <div class="spec"><span class="dot" style="background:#366C97"></span><div><b>Stahlblau</b><span class="hex">#366C97 · art-steel [R2]</span><span class="use">Zwischentöne, Diagramme</span></div></div>
+      <div class="spec"><span class="dot" style="background:#2F6AA6"></span><div><b>Editions-Blau</b><span class="hex">#2F6AA6 · editions-blue [SHOT R1]</span><span class="use">Primär-Akzent, Buttons</span></div></div>
+    </div>
+  </section>
+
+  <div class="depth-note" style="background:#0A1B2B;box-shadow:0 18px 46px #0a1b2b77;">
+    <b>Feldnotiz.</b> Zwischen Tag und Abend liegt die blaue Stunde — der Strom kippt von <b>#2F6AA6</b> direkt in die Rose der Abendröte. Wer hier Text setzt, gibt ihm Papier oder lässt ihn ganz weiss auf Petrol stehen.
+  </div>
+
+  <!-- Station III — Abendroete -->
+  <section class="paper paper--aged">
+    <div class="station-no">Station III · Abendröte</div>
+    <h2>Glut am Horizont</h2>
+    <p>Die Abendröte brennt aus der Lichtfarbenkunst: Alpenrose, Berg-Sunset, Plum. Warmes Papier trägt die Hitze — die gealterte Lage gehört dieser Stunde wie das Herbarium der Dämmerung.</p>
+    <div class="specgrid">
+      <div class="spec"><span class="dot" style="background:#D45763"></span><div><b>Alpenrose</b><span class="hex">#D45763 · art-rose [R3]</span><span class="use">Emotionale Akzente</span></div></div>
+      <div class="spec"><span class="dot" style="background:#752A24"></span><div><b>Berg-Sunset</b><span class="hex">#752A24 · art-sunset [R3]</span><span class="use">Tiefe Rot-Felder</span></div></div>
+      <div class="spec"><span class="dot" style="background:#442340"></span><div><b>Plum</b><span class="hex">#442340 · art-plum [R3]</span><span class="use">Übergang zur Nacht</span></div></div>
+    </div>
+  </section>
+
+  <svg class="leaf-div" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0,32 C240,0 480,64 720,32 C960,0 1200,64 1440,32" fill="none" stroke="#7C5CFF" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+
+  <!-- Station IV — Juwelnacht -->
+  <section class="paper paper--night">
+    <div class="station-no">Station IV · Juwelnacht</div>
+    <h2>Die Nacht trägt Juwel</h2>
+    <p>Jetzt übernimmt die Ethics-Familie: Juwel-Violett, tiefes Nacht-Violett, das fast-schwarze Nachtblau der Collagen. Die dunklen Papier-Lagen sind die Nachtausgabe der Lesbarkeits-Regel — helle Schrift, gleiche Polster, gleiche Rundung.</p>
+    <div class="specgrid">
+      <div class="spec"><span class="dot" style="background:#370171"></span><div><b>Juwel</b><span class="hex">#370171 · art-jewel [R2]</span><span class="use">Nacht-Highlight, Signet</span></div></div>
+      <div class="spec"><span class="dot" style="background:#2A2050"></span><div><b>Nacht-Violett tief</b><span class="hex">#2A2050 · ethics-deep [EURIA]</span><span class="use">Panels, Hover-Lagen</span></div></div>
+      <div class="spec"><span class="dot" style="background:#1A1428"></span><div><b>Nacht-Violett</b><span class="hex">#1A1428 · ethics-bg [SHOT R1]</span><span class="use">Dunkle Papier-Lagen</span></div></div>
+      <div class="spec"><span class="dot" style="background:#010137;border:1px solid #5A4699"></span><div><b>Nachtblau</b><span class="hex">#010137 · art-night [R2]</span><span class="use">Tiefster Grund</span></div></div>
+    </div>
+  </section>
+
+  <div class="night-note">
+    <b>Nachtnotiz.</b> Der Aether leuchtet nicht, er durchscheint. Zwischen Juwelnacht und Sternenäther liegt kein Übergang, sondern ein Aufleuchten: <b>#7C5CFF</b> erscheint wie ein Atemzug über dem Nachtblau.
+  </div>
+
+  <!-- Station V — Sternenaehter -->
+  <section class="paper paper--night stars">
+    <div class="station-no">Station V · Sternenäther</div>
+    <h2>Sieben Sterne über dem Strom</h2>
+    <p>Oben angekommen, dreht der Strom zurück ins Licht: Violett-Kern und gedimmtes Violett der Ethics, dazwischen das Editions-Gold als Orientierungsstern. Die sieben Ätherblüten markieren die sieben Töne des Nachthimmels.</p>
+    <div class="blooms">
+      <div class="bloom"><div class="petal" style="background:#7C5CFF"></div><b>Ätherkern</b><span>#7C5CFF</span></div>
+      <div class="bloom"><div class="petal" style="background:#5A4699"></div><b>Äther dim</b><span>#5A4699</span></div>
+      <div class="bloom"><div class="petal" style="background:#97873A"></div><b>Goldstern</b><span>#97873A</span></div>
+      <div class="bloom"><div class="petal" style="background:#F4F0E5"></div><b>Sternlicht</b><span>#F4F0E5</span></div>
+      <div class="bloom"><div class="petal" style="background:#370171"></div><b>Juwelstern</b><span>#370171</span></div>
+      <div class="bloom"><div class="petal" style="background:#442340"></div><b>Plumstern</b><span>#442340</span></div>
+      <div class="bloom"><div class="petal" style="background:#84A6CB"></div><b>Morgenstern</b><span>#84A6CB</span></div>
+    </div>
+    <div class="river" style="background-image:linear-gradient(90deg,#E7DACA,#BEAA72,#E9B758,#84A6CB,#366C97,#2F6AA6,#D45763,#752A24,#442340,#370171,#2A2050,#1A1428,#010137,#7C5CFF,#E7DACA);"></div>
+    <p class="river-cap" style="color:#a99ec7;">Der ganze Strom in einem Atemzug — 60s, endlos.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Anthroposophia · Aether-Expedition · Sajon Design v1.6</span>
+    <span>Schwestern: <a href="jungle.html">Jungle</a> · <a href="vulkan.html">Vulkan</a> · <a href="index.html">Haus-Atlas</a></span>
+  </div>
+</footer>
+</body>
+</html>
