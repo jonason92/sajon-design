@@ -1,0 +1,131 @@
+/* Gemeinsame Hauptnavigation: native Details, stabile Panels, klare Fokuswege. */
+.navbar details.navitem {
+  position: relative;
+  padding: 0;
+  cursor: default;
+}
+.navbar .nav-dropdown > summary {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background .18s ease-out, color .18s ease-out;
+}
+.navbar .nav-dropdown > summary::-webkit-details-marker { display: none; }
+.navbar .nav-dropdown > summary::after {
+  content: "▾";
+  font-size: 11px;
+  transition: transform .18s ease-out;
+}
+.navbar .nav-dropdown[open] > summary::after { transform: rotate(180deg); }
+.navbar .nav-dropdown > summary:hover,
+.navbar .nav-dropdown[open] > summary { background: #ffffff1f; }
+.navbar .nav-dropdown .dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 60;
+  width: max-content;
+  min-width: 280px;
+  max-width: calc(100vw - 32px);
+  max-height: min(70vh, 540px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  border-radius: 24px;
+  background: #221b12;
+  color: var(--net-bg, #F4F0E5);
+  box-shadow: 0 16px 44px #16130d55;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.navbar .nav-dropdown:not([open]) .dropdown { display: none; }
+.navbar .nav-dropdown .dropdown a {
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  color: var(--net-bg, #F4F0E5);
+  font-size: 12.5px;
+  transition: background .18s ease-out, color .18s ease-out;
+}
+.navbar .nav-dropdown .dropdown a:hover,
+.navbar .nav-dropdown .dropdown a:focus-visible { background: #ffffff18; }
+.navbar .nav-dropdown .dropdown a[aria-current="page"] { color: var(--archiv-gold, #BEAA72); }
+.navbar .nav-dropdown .dd-head {
+  padding: 8px 16px 4px;
+  color: var(--archiv-gold, #BEAA72);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.navbar :is(a, summary):focus-visible {
+  outline: 2px solid var(--archiv-gold, #BEAA72);
+  outline-offset: 3px;
+}
+html { scroll-padding-top: 110px; }
+
+@media (max-width: 860px) {
+  nav { top: 8px; padding: 0 16px; }
+  .navbar {
+    padding: 10px;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: stretch;
+    border-radius: 28px;
+  }
+  .navbar .home {
+    flex: 1 0 100%;
+    margin-right: 0;
+    padding: 4px 8px 10px;
+  }
+  .navbar .navitem {
+    min-height: 44px;
+    padding: 10px 12px;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .navbar details.navitem {
+    flex: 1 1 100%;
+    display: block;
+    padding: 0;
+  }
+  .navbar .nav-dropdown > summary {
+    min-height: 44px;
+    justify-content: center;
+  }
+  .navbar .nav-dropdown .dropdown {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    max-height: none;
+    margin-top: 4px;
+    border-radius: 18px;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .navbar .nav-dropdown .dropdown a { min-height: 44px; }
+  html { scroll-padding-top: 240px; }
+}
+
+@media (max-width: 420px) {
+  .navbar .navitem { flex-basis: calc(50% - 4px); }
+  .navbar details.navitem { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-dropdown > summary,
+  .navbar .nav-dropdown > summary::after,
+  .navbar .nav-dropdown .dropdown a { transition: none; }
+}
