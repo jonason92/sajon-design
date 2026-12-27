@@ -12,7 +12,7 @@ liegen nicht im Repo — nur extrahierte Tokens und Studien.
 - `components/` — token-basierte CSS-Bausteine inklusive Naturinformatik/Aetherkunst.
 - `fonts/` — Webfonts und Lizenz-Notizen.
 - `site/` — index.html (interaktiver Bananenbaum und Farblabor), atelier.html,
-  jungle.html, vulkan.html, anthroposophia.html und teer.html.
+  jungle.html, vulkan.html, anthroposophia.html, teer.html und wegweiser.html.
 - `templates/` — Template-Drafts.
 - `altversionen/` — aeltere Paletten/Templates, **nie loeschen**.
 
@@ -21,8 +21,9 @@ liegen nicht im Repo — nur extrahierte Tokens und Studien.
 Der SVG-Bananenbaum ist ein bedienbarer Design-Index. Sechs Fruechte oeffnen
 Jungle, Vulkan, Anthroposophia, Atelier, Haustokens und BibLioSum in einem
 gemeinsamen Inspektor. Enter, Leertaste und Pfeiltasten funktionieren neben
-Maus und Touch. Leuchtkraft ist regelbar; Hexwerte und Freiheitsregeln sind
-kopierbar. «Farbanarchie» verschiebt nur die aktuelle Ansicht, nicht die Tokens.
+Maus und Touch. Die Frucht-Trefferflächen bleiben räumlich stabil; nur die
+inneren Bananen reagieren mit einer dezenten Skalierung. Leuchtkraft ist
+regelbar; Hexwerte und Freiheitsregeln sind kopierbar. «Farbanarchie» verschiebt nur die aktuelle Ansicht, nicht die Tokens.
 
 ## Silber/Teer-Expedition
 
@@ -35,6 +36,15 @@ Naturpapier. Ein versiegelter Logbuch-Nachtrag und der tastaturbedienbare
 Eckensprung des steifen Meersoeuli sind echte Interaktionen. Alle Bewegungen
 respektieren `prefers-reduced-motion`.
 
+## Navigation & Wegweiser v2.1
+
+`site/wegweiser.html` erschließt alle Hauptseiten, Expeditionen, Stationen,
+Atelier-Demos und Quellbereiche in einer nummerierten Hierarchie. Die Stations-
+menüs verwenden native `details`/`summary`-Elemente ohne Zeigerlücke. Maus,
+Touch und Tastatur funktionieren auch ohne JavaScript; die kleine Progressive
+Enhancement ergänzt Escape, Aussenklick, Fokusverhalten und jeweils nur ein
+geöffnetes Menü. Auf schmalen Bildschirmen liegen Panels im Textfluss.
+
 ## Workflow-Regeln
 
 1. Design-Arbeit passiert **im Repo**, nicht in externen Dateien.
@@ -46,6 +56,12 @@ respektieren `prefers-reduced-motion`.
 7. Keine dekorativen Blindgaenger: Interaktionen brauchen Information, Aktion oder Ziel.
 
 ## Status
+
+2026-12-27 — **v2.1 Navigation & Wegweiser**: Hover-Lücken durch native,
+klick- und tastaturbedienbare Stationsmenüs ersetzt; Bananenfrüchte besitzen
+feste Treffergruppen. Zentraler Wegweiser mit 30 Direktzielen und drei
+Quellbereichen; Anthroposophia-Stationen haben eigene Anker. Vier Breiten,
+reale Mauswege, Tastatur, reduced-motion und Live-Deployment geprüft.
 
 2026-12-27 — **Silber/Teer**: neue Expedition V mit 39 `[TEER]`-Silberstufen,
 Materialstationen, Flaschenpost-Papier, regelbarem Zaehfluss und Eckensprung.

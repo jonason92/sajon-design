@@ -41,7 +41,7 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
 - Keine 90°-Ecken mehr: organische border-radius-Formen (.oval/.blob/.shield),
   SVG-Wellen-Trenner, asymmetrische Eckradien als Trennform-Signatur (Infoboxen
   0/44/44/44 bzw. 44/44/0/44, Cover 18/40/18/40). Buttons bleiben pill-rund (999px).
-- Metall-Gradient-Tokens: --gold-lin, --copper-lin, --diamond-lin, --rare-lin
+- Metall-Gradient-Tokens: --gold-lin/--copper-lin/--diamond-lin/--rare-lin
   mit Sheen-Layer (keyframes sheen), respektiert prefers-reduced-motion.
 - Microelectronic-Atmosphere: circuit-Pattern-Panel (BibLioSum) mit rounded nodes
   und Connector-Traces — rein CSS, keine Library.
@@ -60,7 +60,7 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   Scrollen): Hellgruen -> Bluetenstaub/Mattgelb -> Fluss-Tuerkis -> Wasserblau ->
   Tiefenblau (tiefenentspannend) -> Dunkelgruen -> Wald/Waldlichtung ->
   Pflanzen-/Blumengruen -> Blueten-Regenbogen (7 Blueten mit Botanik-Namen).
-- Stationen statt Boxen: Specimen-Karten (runde Farbprobe + Botanik-Name + Hex
+- Stationen statt Boxen: Specimen-Karten (runde Farbprobe+ Botanik-Name + Hex
   + Verwendung) im Humboldt-Skizzenbuch-Stil, gestrichelte Linien statt harter
   Rahmen, gepunktete Blatt-Trenner.
 - Traumhafte Wandlung: .mist-Atem (28s), .river-Strom (60s background-flow),
@@ -152,3 +152,32 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
 - Hauptseite: neuer Expeditionslink V und direkter Navigationslink; die sechs
   Bananenfruechte und ihre Komposition bleiben unveraendert. `altversionen/`
   und die bestehenden Unterseiten werden nicht angetastet.
+
+
+## 2026-12-27 — v2.1 Navigation, stabile Früchte & Wegweiser (Nutzeranweisung)
+- Die Hover-Dropdowns in Jungle, Vulkan und Atelier verloren den Zeiger an einer
+  zehn Pixel grossen Lücke. Alle Stationsmenüs — jetzt auch Anthroposophia —
+  verwenden native `details`/`summary`-Elemente ohne räumliche Unterbrechung.
+  Klick, Touch, Enter und Leertaste funktionieren ohne JS.
+- `components/navigation.js` ist Progressive Enhancement: Escape schliesst und
+  stellt den Fokus wieder her, Aussenklick und Fokuswechsel schliessen, und nur
+  ein Stationsmenü ist gleichzeitig offen. Links schliessen ihr Menü vor dem Weg.
+- `components/navigation.css` bündelt Fokus-, Panel- und Umbruchregeln. Unter
+  860px liegt das geöffnete Panel statisch im Navigationsfluss; Ziele bleiben
+  mindestens 44px hoch und kein absolut positioniertes Menü ragt seitlich heraus.
+- Bananenbaum: Keine CSS-Transformation mehr auf `.fruit`, weil diese Gruppen
+  bereits positionsgebende SVG-Attribute `transform="translate(...)"` tragen.
+  Nur die inneren `.banana`-Pfade skalieren dezent; `.fruit` und `.hit` bleiben
+  räumlich stabil. Filter/Leuchten bleiben auf der unbewegten Gruppe.
+- Neue Seite `site/wegweiser.html`: nummerierte, verschachtelte Wege von sechs
+  Arbeitsräumen zu 30 Direktzielen plus Tokens, Komponenten und Entscheidungen.
+  Die Übersicht ist aus allen sieben Seitennavigationen erreichbar.
+- Anthroposophia erhält die IDs `morgenroete`, `tageslicht`, `abendroete`,
+  `juwelnacht` und `sternenaehter`; Ateliers sechste Demo `buttons` ist ebenfalls
+  im Stationsmenü. `aria-current="page"` kennzeichnet die jeweils aktuelle Seite.
+- Nebenbefund Atelier: Unsichtbare Referenz-Popups verbreiterten den mobilen
+  Viewport. Unter 640px erscheinen sie innerhalb der Bildschirmraender; Fokus
+  oeffnet dieselbe Information wie Hover. Ein fehlerhafter schliessender Tag im
+  Abschnittslabel wurde korrigiert.
+- Bestandsschutz: Teeratlas, Meersoeuli, Palettenwerte und `altversionen/`
+  bleiben unverändert. Keine externen Laufzeitbibliotheken.
