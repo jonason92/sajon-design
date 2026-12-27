@@ -41,7 +41,7 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
 - Keine 90°-Ecken mehr: organische border-radius-Formen (.oval/.blob/.shield),
   SVG-Wellen-Trenner, asymmetrische Eckradien als Trennform-Signatur (Infoboxen
   0/44/44/44 bzw. 44/44/0/44, Cover 18/40/18/40). Buttons bleiben pill-rund (999px).
-- Metall-Gradient-Tokens: --gold-lin/--copper-lin/--diamond-lin/--rare-lin
+- Metall-Gradient-Tokens: --gold-lin, --copper-lin, --diamond-lin, --rare-lin
   mit Sheen-Layer (keyframes sheen), respektiert prefers-reduced-motion.
 - Microelectronic-Atmosphere: circuit-Pattern-Panel (BibLioSum) mit rounded nodes
   und Connector-Traces — rein CSS, keine Library.
@@ -60,7 +60,7 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   Scrollen): Hellgruen -> Bluetenstaub/Mattgelb -> Fluss-Tuerkis -> Wasserblau ->
   Tiefenblau (tiefenentspannend) -> Dunkelgruen -> Wald/Waldlichtung ->
   Pflanzen-/Blumengruen -> Blueten-Regenbogen (7 Blueten mit Botanik-Namen).
-- Stationen statt Boxen: Specimen-Karten (runde Farbprobe+ Botanik-Name + Hex
+- Stationen statt Boxen: Specimen-Karten (runde Farbprobe + Botanik-Name + Hex
   + Verwendung) im Humboldt-Skizzenbuch-Stil, gestrichelte Linien statt harter
   Rahmen, gepunktete Blatt-Trenner.
 - Traumhafte Wandlung: .mist-Atem (28s), .river-Strom (60s background-flow),
