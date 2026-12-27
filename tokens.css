@@ -1,8 +1,8 @@
 /* ============================================================
-   Sajon Design Tokens — v1.5 (Haus-Atlas + Jungle + Vulkan + Anthroposophia)
-   Stand 2026-12-06 (v1.5: Anthroposophia-Spezialkategorie Aetherkunst)
+   Sajon Design Tokens — v1.6 (Haus-Atlas + Expeditionen I–V)
+   Stand 2026-12-27 (v1.6: Silber/Teer-Spezialkategorie Materie)
    [SHOT]=Screenshot-Sample (Median, Toleranz ~+-8),
-   [EURIA]=unverifiziert, [JGL]/[VLN]/[ATH]=kuratiert, noch
+   [EURIA]=unverifiziert, [JGL]/[VLN]/[ATH]/[TEER]=kuratiert, noch
    screenshot-ungeprueft. Details: docs/farbstudie-*.
    ============================================================ */
 
@@ -171,6 +171,58 @@
   --sd-ath-ether-2: #5A4699; /* Aether dim      <- ethics-dim     [SHOT R1] */
   --sd-ath-star:    #F4F0E5; /* Sternlicht      <- net-bg         [SHOT R1] */
   --sd-ath-gold:    #97873A; /* Goldstern       <- editions-gold  [SHOT R2] */
+
+  /* ---- SILBER/TEER — Spezialkategorie Materie (v1.6) ----
+     39 aufsteigende Grau-Silber-Stufen: Pech/Asphalt (01–13),
+     Metall/Silber (14–26), Salz/Licht (27–39). Zusaetzliche
+     Materialwerte fuer Beere, Strassenmarkierung, UV und Papier.
+     Kreative Neukomposition, keine Screenshot-Samples. [TEER] */
+  --sd-teer-silver-01: #080809; /* Pechkern */
+  --sd-teer-silver-02: #101012; /* Trockenteer */
+  --sd-teer-silver-03: #171719; /* Asphaltnacht */
+  --sd-teer-silver-04: #1D1D1F; /* Staubschatten */
+  --sd-teer-silver-05: #242427; /* Belagkante */
+  --sd-teer-silver-06: #2B2B2E; /* Strassenkohle */
+  --sd-teer-silver-07: #302E2A; /* Warmer Asphalt */
+  --sd-teer-silver-08: #323236; /* Russgraphit */
+  --sd-teer-silver-09: #34343B; /* Oelgraphit */
+  --sd-teer-silver-10: #3A393D; /* Bitumengrau */
+  --sd-teer-silver-11: #424146; /* Dreckspiegel */
+  --sd-teer-silver-12: #4A494E; /* Kuehlkies */
+  --sd-teer-silver-13: #51474F; /* Beerensilber */
+  --sd-teer-silver-14: #535257; /* Abrieb */
+  --sd-teer-silver-15: #5C5B61; /* Bleiasphalt */
+  --sd-teer-silver-16: #5F5565; /* Veilchenmetall */
+  --sd-teer-silver-17: #656469; /* Regenrueckstand */
+  --sd-teer-silver-18: #6E6D72; /* Rauchsilber */
+  --sd-teer-silver-19: #74677C; /* UV-Silber */
+  --sd-teer-silver-20: #77767B; /* Zinnstaub */
+  --sd-teer-silver-21: #807F84; /* Schienenflanke */
+  --sd-teer-silver-22: #89888D; /* Alufalte */
+  --sd-teer-silver-23: #929195; /* Silberschlacke */
+  --sd-teer-silver-24: #9B9A9E; /* Mattzinn */
+  --sd-teer-silver-25: #A4A3A7; /* Strassenmond */
+  --sd-teer-silver-26: #ADACAF; /* Silberschuerfung */
+  --sd-teer-silver-27: #B6B5B8; /* Chromdunst */
+  --sd-teer-silver-28: #BEBDBF; /* Nasszinn */
+  --sd-teer-silver-29: #C6C5C8; /* Silberfluss */
+  --sd-teer-silver-30: #C8BFB0; /* Salzraendchen */
+  --sd-teer-silver-31: #CECDCF; /* Hellbelag */
+  --sd-teer-silver-32: #D1C9CF; /* Oxidweiss */
+  --sd-teer-silver-33: #D6D5D6; /* Lamellenlicht */
+  --sd-teer-silver-34: #D8D1C4; /* Knochensilber */
+  --sd-teer-silver-35: #DEDDDB; /* Salzsilber */
+  --sd-teer-silver-36: #E4E0D5; /* Mystisch Weiss */
+  --sd-teer-silver-37: #E5E3E0; /* Glitzerstaub */
+  --sd-teer-silver-38: #ECE9E4; /* Verblichenes Weiss */
+  --sd-teer-silver-39: #F2EEE5; /* Aetzweiss */
+  --sd-teer-grape:     #512E3D; /* Weinbeere */
+  --sd-teer-ochre:     #8F742B; /* mattes Dunkelgelb */
+  --sd-teer-uv-deep:   #4A345D; /* dunkelviolette Einstrahlung */
+  --sd-teer-uv-light:  #806094; /* violetter Reflex */
+  --sd-teer-forest:    #13251D; /* stummer Wald */
+  --sd-teer-paper:     #D8C39C; /* Flaschenpost Naturpapier */
+  --sd-teer-paper-ink: #29241C; /* Schrift auf Papier */
 
   /* ---- Typo ---- */
   --sd-font-serif: "Source Serif 4", Georgia, serif;
