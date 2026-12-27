@@ -7,12 +7,12 @@ liegen nicht im Repo — nur extrahierte Tokens und Studien.
 
 ## Struktur
 
-- `tokens.css` — zentrale Design Tokens (Haus-Atlas v1.5), Quelle je Token markiert.
+- `tokens.css` — zentrale Design Tokens (Haus-Atlas v1.6), Quelle je Token markiert.
 - `docs/` — Planungsskizze, Farbstudien und Entscheidungen.
 - `components/` — token-basierte CSS-Bausteine inklusive Naturinformatik/Aetherkunst.
 - `fonts/` — Webfonts und Lizenz-Notizen.
 - `site/` — index.html (interaktiver Bananenbaum und Farblabor), atelier.html,
-  jungle.html, vulkan.html und anthroposophia.html.
+  jungle.html, vulkan.html, anthroposophia.html und teer.html.
 - `templates/` — Template-Drafts.
 - `altversionen/` — aeltere Paletten/Templates, **nie loeschen**.
 
@@ -23,6 +23,17 @@ Jungle, Vulkan, Anthroposophia, Atelier, Haustokens und BibLioSum in einem
 gemeinsamen Inspektor. Enter, Leertaste und Pfeiltasten funktionieren neben
 Maus und Touch. Leuchtkraft ist regelbar; Hexwerte und Freiheitsregeln sind
 kopierbar. «Farbanarchie» verschiebt nur die aktuelle Ansicht, nicht die Tokens.
+
+## Silber/Teer-Expedition
+
+`site/teer.html` verbindet einen prozeduralen, regelbaren Silber-Strassenfluss
+mit 39 aufsteigenden Grau-Silber-Proben. Jede Probe und der komplette Tokenblock
+sind kopierbar; drei Filter zeigen exakt 13 Stufen. Materialstationen behandeln
+Pech, Weinbeere, heisse Strasse, verunreinigtes Weiss, dunkelviolette
+Einstrahlung und den zuruecktretenden Wald. Fliesstext liegt auf gealtertem
+Naturpapier. Ein versiegelter Logbuch-Nachtrag und der tastaturbedienbare
+Eckensprung des steifen Meersoeuli sind echte Interaktionen. Alle Bewegungen
+respektieren `prefers-reduced-motion`.
 
 ## Workflow-Regeln
 
@@ -35,6 +46,10 @@ kopierbar. «Farbanarchie» verschiebt nur die aktuelle Ansicht, nicht die Token
 7. Keine dekorativen Blindgaenger: Interaktionen brauchen Information, Aktion oder Ziel.
 
 ## Status
+
+2026-12-27 — **Silber/Teer**: neue Expedition V mit 39 `[TEER]`-Silberstufen,
+Materialstationen, Flaschenpost-Papier, regelbarem Zaehfluss und Eckensprung.
+Hauptseite verlinkt die Expedition; `altversionen/` bleibt unveraendert.
 
 2026-12-27 — **v2.0 Bananenbaum**: Hauptseite vollstaendig neu entworfen.
 Responsive bei 375/768/1024/1440, reduced-motion-sicher, ohne Konsolenfehler.

@@ -47,7 +47,7 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   und Connector-Traces — rein CSS, keine Library.
 - Neue Unterseite site/atelier.html als Demo-Raum: Logo-Templates (SAJΩN Positiv/
   Negativ/Gold-Foil), Scroll-over Referenz-Popups (reiner CSS-Hover), Infoboxen,
-  Cover-Raster, Shiny-Templates (Juwel Flow, Ember Conic, Ethics Silk, Moss Orb),
+  Cover-Raster, Shiny-Templates (Juwel Flow/Ember Conic/Ethics Silk, Moss Orb),
   Buttons & Badges aller Sparten.
 
 ## 2026-12-05 — v1.4 Jungle-Spezialkategorie Naturinformatik (Nutzeranweisung)
@@ -126,3 +126,29 @@ Kurze, guerilla-taugliche Doku: eine Entscheidung = ein Eintrag (Datum, was, war
   Akzent. Responsive bei 375/768/1024/1440; reduced-motion und sichtbarer Fokus.
 - Verifikation: alle sechs Fruechte, Regler und Farbanarchie ausgeloest;
   keine Konsolen- oder Ressourcenfehler, kein horizontaler Ueberlauf.
+
+## 2026-12-27 — Silber/Teer-Expedition V (Nutzeranweisung)
+- Neue Unterseite `site/teer.html`: dunkler Full-Bleed-Raum mit prozeduralem
+  SVG-Strassenfluss, grobem Teer, metallischen Reflexen und violetter
+  Einstrahlung. Dunkelgruene Baeume bleiben Kontrastfolie statt Hauptakzent.
+- 39 aufsteigende Grau-Silber-Stufen bilden einen funktionalen Atlas: Jede
+  Probe zeigt Nummer, Namen, Hexwert und Einsatzort und ist kopierbar. Filter
+  zeigen exakt 13 Asphalt-, 13 Silber- und 13 Lichtstufen; der gesamte
+  CSS-Tokenblock laesst sich ebenfalls kopieren.
+- `tokens.css` v1.6 ergaenzt die 39 Werte sowie Beere, Dunkelgelb, UV,
+  Wald und Flaschenpost-Papier mit Herkunftsmarker `[TEER]` (kreative
+  Neukomposition, keine Screenshot-Samples).
+- Papierregel aus Jungle/Vulkan bleibt verbindlich und wird als zwanzig Jahre
+  gereistes, fleckiges Naturpapier mit Salzraendern weitergefuehrt. Fliesstext
+  liegt nicht auf dem bewegten Teer.
+- Materialstationen: Pechschatten, Weinbeere, heisse Strasse, verunreinigtes
+  Weiss, dunkelviolette Einstrahlung und stummer Wald. Der versiegelte
+  Logbuch-Nachtrag oeffnet sich per Button und `aria-expanded`.
+- Steifes Meersoeuli als eigene SVG-Figur mit ausloesbarem Vier-Ecken-Sprung,
+  Statusmeldung und gesperrter Mehrfachausloesung waehrend der Animation.
+- Bedienung: Zaehfluss-Regler, Kopierfunktionen, Filter, Nachtrag und Sprung
+  sind native Buttons bzw. Eingaben; sichtbarer Fokus und reduced-motion-
+  Alternative bleiben erhalten. Keine externen Laufzeitbibliotheken.
+- Hauptseite: neuer Expeditionslink V und direkter Navigationslink; die sechs
+  Bananenfruechte und ihre Komposition bleiben unveraendert. `altversionen/`
+  und die bestehenden Unterseiten werden nicht angetastet.
